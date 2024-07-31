@@ -1,18 +1,49 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { NavBarComponent } from './components/nav-bar/nav-bar.component';
+import { SideBarComponent } from './components/side-bar/side-bar.component';
+import { ClinicsComponent } from './screens/clinics/clinics.component';
+import { UsersComponent } from './screens/users/users.component';
+import { ChartsComponent } from './screens/charts/charts.component';
+import { LoginComponent } from './screens/login/login.component';
+import { SignUpComponent } from './screens/sign-up/sign-up.component';
+import { PatientsComponent } from './screens/patients/patients.component';
+import { PatientDetailsComponent } from './screens/patient-details/patient-details.component';
+import { DoctorProfileComponent } from './screens/doctor-profile/doctor-profile.component';
+import { LoadingComponent } from './components/loading/loading.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    NavBarComponent,
+    SideBarComponent,
+    ClinicsComponent,
+    UsersComponent,
+    ChartsComponent,
+    LoginComponent,
+    SignUpComponent,
+    PatientsComponent,
+    PatientDetailsComponent,
+    DoctorProfileComponent,
+    LoadingComponent,
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    ReactiveFormsModule,
+    FormsModule,
+    HttpClientModule,
+    NgbModule,
+    NgbAlert,
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
