@@ -132,7 +132,13 @@ export class DataService {
     });
   }
 
-  showAllPatients(perPage: number, page: number) {
+  // Patients
+  showAllPatients(
+    perPage: number,
+    page: number,
+    attr: string = '',
+    filter: string = ''
+  ) {
     const user: any = localStorage.getItem('user');
     const userObj = JSON.parse(atob(user));
     const token = userObj.data.token;
@@ -141,7 +147,30 @@ export class DataService {
         Authorization: `Bearer ${token}`,
         perPage: perPage.toString(),
       },
-      params: { page: page.toString() },
+      params: { page: page.toString(), filter: filter, attr: attr },
+    });
+  }
+
+  addPatient(data: any) {
+    const user: any = localStorage.getItem('user');
+    const userObj = JSON.parse(atob(user));
+    const token = userObj.data.token;
+    return this.httpClient.post(this.Url + 'add_patient', data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+
+  deletePatient(patientId: number) {
+    const user: any = localStorage.getItem('user');
+    const userObj = JSON.parse(atob(user));
+    const token = userObj.data.token;
+    return this.httpClient.delete(this.Url + 'delete_patient', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      params: { patientId: patientId },
     });
   }
 

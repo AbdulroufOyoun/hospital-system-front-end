@@ -11,6 +11,7 @@ import { Patient } from 'src/app/Models/patients/patient';
 import { PatientResult } from 'src/app/Models/patients/patientResults/patient-result';
 import { SearchPatient } from 'src/app/Models/patients/search-patient';
 import { SearchUser } from 'src/app/Models/Users/searchUser/search-user';
+import { UserResponse } from 'src/app/Models/Users/UsersResponse/user-response';
 import { DataService } from 'src/app/services/API/data.service';
 
 @Component({
@@ -23,15 +24,26 @@ export class PatientsComponent {
   pagination: pagination = { pageSize: 5, page: 1 };
   searchParam: string = '';
   patients!: PatientResult;
+  allUsers!: UserResponse;
+  attr: string = 'id_number';
 
   constructor(private dataService: DataService) {}
 
-  getPatients(perPage: number, page: number) {
-    this.dataService.showAllPatients(perPage, page).subscribe((res: any) => {
-      this.patients = res;
-    });
+  ngOnInit(): void {
+    this.getPatients(this.pagination.pageSize, this.pagination.page);
   }
-  userPagination(res: pagination) {
+
+  getPatients(perPage: number, page: number) {
+    console.log(this.attr);
+    console.log(this.searchParam);
+    this.dataService
+      .showAllPatients(perPage, page, this.attr, this.searchParam)
+      .subscribe((res: any) => {
+        this.patients = res;
+      });
+  }
+
+  PatientsPagination(res: pagination) {
     this.getPatients(res.pageSize, res.page);
   }
   searchUser() {
@@ -40,6 +52,13 @@ export class PatientsComponent {
         this.searchPatients = res.data;
       });
     }
+  }
+  findUser(user: any) {
+    this.dataService.findUser(user.item.id).subscribe((res: any) => {
+      this.patients.data = [res.data];
+      console.log(res.data);
+      console.log(this.allUsers.data);
+    });
   }
 
   formatter = (user: SearchPatient) => user.results;

@@ -21,6 +21,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TableComponent } from './components/table/table.component';
 import { NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { ClinicsTableComponent } from './components/clinics-table/clinics-table.component';
+import { PatientsTableComponent } from './components/patients-table/patients-table.component';
 
 @NgModule({
   declarations: [
@@ -38,6 +39,7 @@ import { ClinicsTableComponent } from './components/clinics-table/clinics-table.
     LoadingComponent,
     TableComponent,
     ClinicsTableComponent,
+    PatientsTableComponent,
   ],
   imports: [
     BrowserModule,

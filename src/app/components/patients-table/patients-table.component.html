@@ -1,0 +1,127 @@
+<div class="w-50">
+  <button (click)="openAdd(add)" class="btn btn-primary my-2 w-25">Add</button>
+</div>
+<table class="table table-striped border border-light-subtle rounded-3">
+  <thead>
+    <tr class="text-center">
+      <th scope="col">#</th>
+      <th scope="col">F-name</th>
+      <th scope="col">L-name</th>
+      <th scope="col">Phone</th>
+      <th scope="col">Address</th>
+      <th scope="col">ID number</th>
+      <th scope="col">Birthday</th>
+
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody class="text-center">
+    <tr *ngFor="let record of records">
+      <th>
+        {{ record.id }}
+      </th>
+      <th>
+        {{ record.f_name }}
+      </th>
+      <th>
+        {{ record.l_name }}
+      </th>
+      <th>
+        {{ record.phone }}
+      </th>
+      <th>
+        {{ record.address }}
+      </th>
+      <th>
+        {{ record.id_number }}
+      </th>
+      <th>
+        {{ record.birthday }}
+      </th>
+
+      <td scope="row" class=" d-flex justify-content-center">
+        <div class="w-75 d-flex justify-content-around">
+          <button class="btn btn-outline-primary">Details</button>
+          <button class="btn btn-outline-danger" (click)="open(delete_patient ,record)">Delete</button>
+
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="d-flex justify-content-between p-2">
+  <ngb-pagination [collectionSize]="pages" (click)="changePage()" [(page)]="paginate.page"
+    (pageSize)="paginate.pageSize">
+  </ngb-pagination>
+  <select class="form-select" (change)="changePage()" style="width: auto" [(ngModel)]="paginate.pageSize">
+    <option selected [ngValue]="5">5 items per page</option>
+    <option [ngValue]="10">10 items per page</option>
+  </select>
+</div>
+<ng-template #delete_patient let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Delete patient</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <p *ngIf="selectedClinic" class="text-xl">Do you want to Delete <b class="text-primary">{{selectedClinic.f_name}}
+        {{selectedClinic.l_name}}</b>
+      ?
+    </p>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="deleteClinic()" (click)="c('Save click')">Delete</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+  </div>
+</ng-template><ng-template #add let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Add new patient</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <form [formGroup]="myForm">
+
+    <div class="modal-body">
+      <div class="row mb-2">
+        <div class="col-md-6">
+          <label for="f_name" class="form-label">First Name :</label>
+          <input formControlName="f_name" type="text" class="form-control" id="f_name" placeholder="Enter F_name"
+            required>
+        </div>
+        <div class="col-md-6">
+          <label for="l_name" class="form-label">Last Name :</label>
+          <input formControlName="l_name" type="text" class="form-control" id="l_name" placeholder="Enter L_name"
+            required>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="id_number" class="form-label">ID Number :</label>
+        <input formControlName="id_number" type="number" class="form-control" id="id_number" required
+          placeholder="Enter you ID number">
+      </div>
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number :</label>
+        <input formControlName="phone" type="number" class="form-control" id="phone" placeholder="56823548" required>
+      </div>
+      <div class="mb-3">
+        <label for="birthday" class="form-label">birthday :</label>
+        <input formControlName="birthday" type="date" class="form-control" id="birthday" placeholder="Enter birthday"
+          required required>
+      </div>
+      <div class="mb-3">
+        <label for="address" class="form-label">Address :</label>
+        <input formControlName="address" type="text" class="form-control" id="address" placeholder="Address" required>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" (click)="addPatient(myForm)" class="btn btn-outline-primary"
+        (click)="c('Save click')">Save</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+    </div>
+  </form>
+</ng-template>
+
+<div *ngFor="let alert of alerts">
+  <ngb-alert *ngIf="alert.message" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
+</div>

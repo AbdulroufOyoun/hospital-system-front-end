@@ -50,16 +50,6 @@ export class TableComponent {
   }
 
   ngOnInit() {
-    // this.route.url.subscribe((url) => {
-    //   const currentRoute = this.router.url;
-    //   if (currentRoute.includes('clinics')) {
-    //     this.is_clinics = true;
-    //   }
-    //   if (currentRoute.includes('users')) {
-    //     this.is_users = true;
-    //   }
-    // });
-
     this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
 
     this.myForm = this.fb.group({
@@ -101,28 +91,6 @@ export class TableComponent {
       }
     );
   }
-
-  // addClinic() {
-  //   this.dataService.addClinic({ name: this.clinic }).subscribe(
-  //     (res: any) => {
-  //       // this.records.push(form.value);
-  //       this.alerts = [
-  //         {
-  //           type: 'success',
-  //           message: res.message,
-  //         },
-  //       ];
-  //     },
-  //     (error: any) => {
-  //       this.alerts = [
-  //         {
-  //           type: 'danger',
-  //           message: error.error.message,
-  //         },
-  //       ];
-  //     }
-  //   );
-  // }
 
   activeOrNot() {
     this.dataService.activeOrNot(this.selectedUser.id).subscribe(

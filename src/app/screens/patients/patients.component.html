@@ -1,17 +1,28 @@
 <app-side-bar class="side-bar">
   <nav class="container pb-5 h3">
-    <label for="typeahead-template" class="col-xs-3 col-sm-auto col-form-label ">Search for a state:</label>
-    <div class="col">
-      <!-- <input id="typeahead-template" type="text" class="form-control col" [(ngModel)]="searchParam"
-        [ngbTypeahead]="search" [inputFormatter]="formatter" [resultFormatter]="formatter" [selectOnExact]="true"
-        (input)="searchUser()" (selectItem)="findUser($event)" /> -->
+    <label for="typeahead-template" class="col-xs-3 col-sm-auto col-form-label  ">Search for a Patients:</label>
+    <div class="input-group mb-3">
+
+      <select (ngModelChange)="attr = $event" [(ngModel)]="attr" class="form-select border border-primary-subtle col-1"
+        aria-label="Default select example">
+        <option value="id_number">ID number</option>
+        <option value="phone">Phone</option>
+        <option value="address">Address</option>
+        <option value="birthday">Birthday</option>
+      </select>
+
+      <input id="typeahead-template" type="text" *ngIf="attr !== 'birthday'" class="form-control w-75"
+        [(ngModel)]="searchParam" (input)="getPatients(pagination.pageSize, pagination.page)" placeholder="Search" />
+
+      <input id="typeahead-template" type="date" *ngIf="attr === 'birthday'" class="form-control w-75"
+        [(ngModel)]="searchParam" (change)="getPatients(pagination.pageSize, pagination.page)"
+        placeholder="Search of Date" />
     </div>
   </nav>
   <div class="container ">
     <div class=" p-3 border border-3  rounded-4 ">
-      <!-- <app-table *ngIf="patients" (paginationDetails)="userPagination($event)" [collectionSize]="patients.total"
-        [records]="patients.data"></app-table> -->
+        <app-patients-table *ngIf="patients" (paginationDetails)="PatientsPagination($event)" [collectionSize]="patients.total"
+          [records]="patients.data"></app-patients-table>
     </div>
-
   </div>
 </app-side-bar>
