@@ -1,0 +1,6 @@
+.border-l-b{
+  border-left: rgba(0, 0, 255, 0.564) 2px solid ;
+}
+.border-l-b-danger{
+  border-left: rgba(255, 0, 0, 0.839) 2px solid ;
+}

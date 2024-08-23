@@ -1,1 +1,16 @@
-<p>clinics works!</p>
+<app-side-bar class="side-bar">
+  <nav class="container pb-5 h3">
+    <label for="typeahead-template" class="col-xs-3 col-sm-auto col-form-label ">Search for a state:</label>
+    <div class="col">
+      <input id="typeahead-template" type="text" class="form-control col" [(ngModel)]="searchParam"
+        [ngbTypeahead]="search" [inputFormatter]="formatter" [resultFormatter]="formatter" [selectOnExact]="true"
+        (input)="searchClinic()" (selectItem)="findClinic($event)" />
+    </div>
+  </nav>
+  <div class="container ">
+    <div class=" p-3 border border-3  rounded-4 ">
+      <app-clinics-table *ngIf="allClinics" (paginationDetails)="clinicsPagination($event)"
+        [collectionSize]="allClinics.total" [records]="allClinics.data"></app-clinics-table>
+    </div>
+  </div>
+</app-side-bar>

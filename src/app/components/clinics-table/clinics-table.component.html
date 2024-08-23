@@ -1,0 +1,79 @@
+<div class="w-50">
+  <button (click)="openAdd(add_clinic)" class="btn btn-primary my-2 w-25">Add</button>
+</div>
+<table class="table table-striped border border-light-subtle rounded-3">
+  <thead>
+    <tr class="text-center">
+      <th scope="col">#</th>
+      <th scope="col">name</th>
+
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody class="text-center">
+    <tr *ngFor="let record of records">
+      <th>
+        {{ record.id }}
+      </th>
+      <th>
+        {{ record.name }}
+      </th>
+
+      <td scope="row" class=" d-flex justify-content-center">
+        <div class="w-75 d-flex justify-content-around">
+          <button class="btn btn-outline-danger" (click)="open(content ,record)">Delete</button>
+
+          <!-- <button class="btn btn-outline-primary">Details</button> -->
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="d-flex justify-content-between p-2">
+  <ngb-pagination [collectionSize]="pages" (click)="changePage()" [(page)]="paginate.page"
+    (pageSize)="paginate.pageSize">
+  </ngb-pagination>
+  <select class="form-select" (change)="changePage()" style="width: auto" [(ngModel)]="paginate.pageSize">
+    <option selected [ngValue]="5">5 items per page</option>
+    <option [ngValue]="10">10 items per page</option>
+  </select>
+</div>
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Hi there!</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <p *ngIf="selectedClinic" class="text-xl">Do you want to Delete <b class="text-primary">{{selectedClinic.name}}</b>
+      with
+      name:
+      <b>{{selectedClinic.name}}</b> ?
+    </p>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="deleteClinic()" (click)="c('Save click')">Delete</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+  </div>
+</ng-template>
+<ng-template #add_clinic let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Hi there!</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <div class="mb-3">
+      <label for="name" class="form-label">Name :</label>
+      <input [(ngModel)]="clinic" type="text" class="form-control" id="name" placeholder="Enter new clinic name"
+        required>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" (click)="addClinic()" class="btn btn-outline-primary" (click)="c('Save click')">Save</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+  </div>
+</ng-template>
+<div *ngFor="let alert of alerts">
+  <ngb-alert *ngIf="alert.message" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
+</div>

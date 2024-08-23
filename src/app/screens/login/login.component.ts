@@ -27,11 +27,9 @@ export class LoginComponent implements OnInit {
   ) {}
 
   close(alert: Alert) {
-    // this.alerts.indexOf(alert);
     this.alerts.splice(this.alerts.indexOf(alert), 1);
-
-    // this.alerts.close();
   }
+
   ngOnInit() {
     this.myForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -51,7 +49,7 @@ export class LoginComponent implements OnInit {
     this.dataService.login(this.loginForm).subscribe(
       (res: LoginResponse) => {
         localStorage.setItem('user', btoa(JSON.stringify(res)));
-        this.router.navigate(['/']);
+        this.router.navigate(['/users']);
         this.loadingService.hide();
       },
       (error: any) => {

@@ -1,1 +1,17 @@
-<p>users works!</p>
+<app-side-bar class="side-bar">
+  <nav class="container pb-5 h3">
+    <label for="typeahead-template" class="col-xs-3 col-sm-auto col-form-label ">Search for a state:</label>
+    <div class="col">
+      <input id="typeahead-template" type="text" class="form-control col" [(ngModel)]="searchParam"
+        [ngbTypeahead]="search" [inputFormatter]="formatter" [resultFormatter]="formatter" [selectOnExact]="true"
+        (input)="searchUser()" (selectItem)="findUser($event)" />
+    </div>
+  </nav>
+  <div class="container ">
+    <div class=" p-3 border border-3  rounded-4 ">
+      <app-table *ngIf="allUsers" (paginationDetails)="userPagination($event)" [collectionSize]="allUsers.total"
+        [records]="allUsers.data"></app-table>
+    </div>
+
+  </div>
+</app-side-bar>

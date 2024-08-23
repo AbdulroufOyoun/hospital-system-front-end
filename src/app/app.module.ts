@@ -18,6 +18,9 @@ import { PatientDetailsComponent } from './screens/patient-details/patient-detai
 import { DoctorProfileComponent } from './screens/doctor-profile/doctor-profile.component';
 import { LoadingComponent } from './components/loading/loading.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { TableComponent } from './components/table/table.component';
+import { NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
+import { ClinicsTableComponent } from './components/clinics-table/clinics-table.component';
 
 @NgModule({
   declarations: [
@@ -33,6 +36,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     PatientDetailsComponent,
     DoctorProfileComponent,
     LoadingComponent,
+    TableComponent,
+    ClinicsTableComponent,
   ],
   imports: [
     BrowserModule,
@@ -42,6 +47,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     HttpClientModule,
     NgbModule,
     NgbAlert,
+    NgbPaginationModule,
   ],
   providers: [],
   bootstrap: [AppComponent],
