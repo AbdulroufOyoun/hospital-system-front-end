@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
-import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { NgbAlert, NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -22,6 +22,15 @@ import { TableComponent } from './components/table/table.component';
 import { NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { ClinicsTableComponent } from './components/clinics-table/clinics-table.component';
 import { PatientsTableComponent } from './components/patients-table/patients-table.component';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { CommonModule } from '@angular/common';
+import { FlatpickrModule } from 'angularx-flatpickr';
+import { AuthInterceptorInterceptor } from './auth-interceptor.interceptor';
+import { ClinicDetailsComponent } from './screens/clinic-details/clinic-details.component';
+import { DoctorsTableComponent } from './components/clinicDetails/doctors-table/doctors-table.component';
+import { ComingDatesComponent } from './components/clinicDetails/coming-dates/coming-dates.component';
 
 @NgModule({
   declarations: [
@@ -40,6 +49,9 @@ import { PatientsTableComponent } from './components/patients-table/patients-tab
     TableComponent,
     ClinicsTableComponent,
     PatientsTableComponent,
+    ClinicDetailsComponent,
+    DoctorsTableComponent,
+    ComingDatesComponent,
   ],
   imports: [
     BrowserModule,
@@ -50,8 +62,23 @@ import { PatientsTableComponent } from './components/patients-table/patients-tab
     NgbModule,
     NgbAlert,
     NgbPaginationModule,
+
+    BrowserAnimationsModule,
+    CommonModule,
+    NgbModalModule,
+    FlatpickrModule.forRoot(),
+    CalendarModule.forRoot({
+      provide: DateAdapter,
+      useFactory: adapterFactory,
+    }),
   ],
-  providers: [],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptorInterceptor,
+      multi: true,
+    },
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

@@ -1,0 +1,13 @@
+<app-side-bar class="side-bar">
+  <div class="d-flex flex-column flex-md-row justify-content-around mt-3">
+    <div class=" col-6" [ngClass]="{'overflow-scroll w-100':isMobile}"><app-doctors-table
+        (doctorPaginationDetails)="doctorsPagination($event)" [collectionSize]="allDoctors.total"
+        [records]="allDoctors.data"></app-doctors-table></div>
+
+
+    <div class="col-6" [ngClass]="{'overflow-scroll w-100':isMobile}"><app-coming-dates
+        (paginationDetails)="datesPagination($event)" [collectionSize]="allDates.total"
+        [records]="allDates.data"></app-coming-dates>
+    </div>
+  </div>
+</app-side-bar>

@@ -50,6 +50,7 @@ export class TableComponent {
   }
 
   ngOnInit() {
+    console.log(this.paginate);
     this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
 
     this.myForm = this.fb.group({

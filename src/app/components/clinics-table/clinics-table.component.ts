@@ -34,7 +34,6 @@ export class ClinicsTableComponent {
   }
 
   ngOnInit() {
-    console.log(this.records);
     this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
   }
 

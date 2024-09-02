@@ -1,7 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { ClinicsDoctorsResponse } from 'src/app/Models/Clinics/ClinicDoctorsResponse/clinics-doctors-response';
 import { ClinicResponse } from 'src/app/Models/Clinics/clinicResponse/clinic-response';
+import { DateResponse } from 'src/app/Models/Dates/DateResponse/date-response';
+import { FullLoginResponse } from 'src/app/Models/Register/FullLogin/full-login-response';
 import { Login } from 'src/app/Models/Register/Login/Login.model';
 import { LoginResponse } from 'src/app/Models/Register/Login/LoginResponse.model';
 import { User } from 'src/app/Models/Users/users';
@@ -11,28 +14,34 @@ import { UserResponse } from 'src/app/Models/Users/UsersResponse/user-response';
   providedIn: 'root',
 })
 export class DataService {
-  constructor(private httpClient: HttpClient) {}
+  user$!: BehaviorSubject<LoginResponse | null>;
+  userToken$: any;
+
+  constructor(private httpClient: HttpClient) {
+    if (localStorage.getItem('user')) {
+      this.user$ = JSON.parse(atob(localStorage.getItem('user') as any));
+      this.userToken$ = this.userToken$ = JSON.parse(
+        atob(localStorage.getItem('user') as any)
+      ).token;
+    } else {
+      console.log('User not found in localStorage');
+    }
+    // clear user this.user$.next(null)
+  }
+
   headers = {
     Accept: 'application/json',
     'Content-Type': 'application/json',
   };
   Url: string = 'http://127.0.0.1:8000/api/';
-
   login(data: Login) {
-    return this.httpClient.post<LoginResponse>(this.Url + 'login', data, {
+    return this.httpClient.post<FullLoginResponse>(this.Url + 'login', data, {
       headers: this.headers,
     });
   }
 
   signUp(data: User) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
-    return this.httpClient.post(this.Url + 'signUp', data, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    return this.httpClient.post(this.Url + 'signUp', data);
   }
 
   private IsLoggedIn = new BehaviorSubject<boolean>(false);
@@ -58,12 +67,8 @@ export class DataService {
   // Users
 
   showDoctors(perPage: number = 5, page: number = 1) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get<UserResponse>(this.Url + 'show_doctors', {
       headers: {
-        Authorization: `Bearer ${token}`,
         perPage: perPage.toString(),
       },
       params: { page: page.toString() },
@@ -71,12 +76,8 @@ export class DataService {
   }
 
   showEmploy(perPage: number, page: number) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get<UserResponse>(this.Url + 'show_employ', {
       headers: {
-        Authorization: `Bearer ${token}`,
         perPage: perPage.toString(),
       },
       params: { page: page.toString() },
@@ -84,12 +85,8 @@ export class DataService {
   }
 
   showAllUsers(perPage: number, page: number) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get<UserResponse>(this.Url + 'show_all_users', {
       headers: {
-        Authorization: `Bearer ${token}`,
         perPage: perPage.toString(),
       },
       params: { page: page.toString() },
@@ -97,37 +94,19 @@ export class DataService {
   }
 
   searchUser(searchParam: string) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get(this.Url + 'search_users', {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
       params: { name: searchParam },
     });
   }
 
   findUser(userId: number) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get(this.Url + 'find_user', {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
       params: { userId: userId },
     });
   }
 
   activeOrNot(userId: number) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get(this.Url + 'active_or_not', {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
       params: { userId: userId },
     });
   }
@@ -139,12 +118,8 @@ export class DataService {
     attr: string = '',
     filter: string = ''
   ) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get(this.Url + 'show_all_patients', {
       headers: {
-        Authorization: `Bearer ${token}`,
         perPage: perPage.toString(),
       },
       params: { page: page.toString(), filter: filter, attr: attr },
@@ -152,24 +127,11 @@ export class DataService {
   }
 
   addPatient(data: any) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
-    return this.httpClient.post(this.Url + 'add_patient', data, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    return this.httpClient.post(this.Url + 'add_patient', data);
   }
 
   deletePatient(patientId: number) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.delete(this.Url + 'delete_patient', {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
       params: { patientId: patientId },
     });
   }
@@ -177,23 +139,12 @@ export class DataService {
   // Clinics
 
   addClinic(data: any) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
-    return this.httpClient.post(this.Url + 'add_clinic', data, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    return this.httpClient.post(this.Url + 'add_clinic', data, {});
   }
 
   showAllClinics(perPage: number, page: number) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get<ClinicResponse>(this.Url + 'show_clinic', {
       headers: {
-        Authorization: `Bearer ${token}`,
         perPage: perPage.toString(),
       },
       params: { page: page.toString() },
@@ -201,37 +152,42 @@ export class DataService {
   }
 
   searchClinic(searchParam: string) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get(this.Url + 'search_clinic', {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
       params: { name: searchParam },
     });
   }
 
   findClinic(clinicId: number) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.get(this.Url + 'find_clinic', {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
       params: { clinicId: clinicId },
     });
   }
   deleteClinic(clinicId: number) {
-    const user: any = localStorage.getItem('user');
-    const userObj = JSON.parse(atob(user));
-    const token = userObj.data.token;
     return this.httpClient.delete(this.Url + 'delete_clinic', {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
       params: { clinicId: clinicId },
+    });
+  }
+
+  ClinicsDoctors(perPage: number = 5, page: number = 1, clinicId: number) {
+    return this.httpClient.get<ClinicsDoctorsResponse>(
+      this.Url + 'show_clinic_doctor',
+      {
+        headers: {
+          perPage: perPage.toString(),
+        },
+        params: { clinicId: clinicId, page: page.toString() },
+      }
+    );
+  }
+
+  // Dates
+
+  showClinicDates(perPage: number = 5, page: number = 1, clinicId: number) {
+    return this.httpClient.get<DateResponse>(this.Url + 'show_clinic_times', {
+      headers: {
+        perPage: perPage.toString(),
+      },
+      params: { clinicId: clinicId, page: page.toString() },
     });
   }
 }
