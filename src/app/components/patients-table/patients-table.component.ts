@@ -35,9 +35,7 @@ export class PatientsTableComponent {
   }
 
   ngOnInit() {
-    console.log(this.records);
     this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
-
     this.myForm = this.fb.group({
       f_name: ['', [Validators.required]],
       birthday: ['', Validators.required],

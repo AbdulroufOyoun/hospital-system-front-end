@@ -34,8 +34,6 @@ export class PatientsComponent {
   }
 
   getPatients(perPage: number, page: number) {
-    console.log(this.attr);
-    console.log(this.searchParam);
     this.dataService
       .showAllPatients(perPage, page, this.attr, this.searchParam)
       .subscribe((res: any) => {
@@ -56,8 +54,6 @@ export class PatientsComponent {
   findUser(user: any) {
     this.dataService.findUser(user.item.id).subscribe((res: any) => {
       this.patients.data = [res.data];
-      console.log(res.data);
-      console.log(this.allUsers.data);
     });
   }
 
