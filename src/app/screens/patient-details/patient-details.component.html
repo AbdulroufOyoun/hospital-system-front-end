@@ -1,3 +1,44 @@
 <app-side-bar class="side-bar">
-  sdl;ajf
+  <div class="d-flex flex-column flex-md-row justify-content-around">
+    <div class="col-5 pt-2   full-height">
+      <div class="mb-2 bg-primary-subtle container rounded-5 h-25 p-4 h5 container">
+        <div class="d-flex row justify-content-evenly   ">
+          <div class="col">
+            <p>First Name: {{patientDetails.f_name}}</p>
+          </div>
+          <div class="col">
+            <p>Last Name: {{patientDetails.l_name}}</p>
+          </div>
+        </div>
+        <div class="d-flex row justify-content-around  ">
+          <div class="col">
+            <p>Phone: {{patientDetails.phone}}</p>
+          </div>
+          <div class="col">
+            <p>ID Number: {{patientDetails.id_number}}</p>
+          </div>
+        </div>
+        <p>Birthday: {{patientDetails.birthday}}</p>
+        <p>Address: {{patientDetails.address}}</p>
+      </div>
+      <div class=" bg-primary-subtle container p-3  rounded-5 ">
+        <app-calender class="w-100" [editAble]="false"></app-calender>
+      </div>
+    </div>
+    <div class="col-3 bg-body  container pt-2 border  rounded-5 ">
+      <h2 class="text-center">Illness</h2>
+      <div class="full-height  custom-scrollbar-css my-3 px-3">
+  
+        <app-patient-card *ngFor="let ill of patientDetails.patient_chronic_diseases" [illness]="ill"
+          class="m-1"></app-patient-card>
+      </div>
+    </div>
+    <div class="col-3 bg-body  container pt-2  border  rounded-5 ">
+      <h2 class="text-center">Dates</h2>
+      <div class="full-height  custom-scrollbar-css my-3 px-3">
+        <app-patient-date-card *ngFor="let patientDate of patientDetails.dates" [date]="patientDate"
+          class="m-1"></app-patient-date-card>
+      </div>
+    </div>
+  </div>
 </app-side-bar>

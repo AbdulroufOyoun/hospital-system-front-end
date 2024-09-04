@@ -31,6 +31,10 @@ import { AuthInterceptorInterceptor } from './auth-interceptor.interceptor';
 import { ClinicDetailsComponent } from './screens/clinic-details/clinic-details.component';
 import { DoctorsTableComponent } from './components/clinicDetails/doctors-table/doctors-table.component';
 import { ComingDatesComponent } from './components/clinicDetails/coming-dates/coming-dates.component';
+import { CalenderComponent } from './components/calender/calender.component';
+import { CalenderPageComponent } from './screens/calender-page/calender-page.component';
+import { PatientCardComponent } from './components/patient-card/patient-card.component';
+import { PatientDateCardComponent } from './components/patient-date-card/patient-date-card.component';
 
 @NgModule({
   declarations: [
@@ -52,6 +56,10 @@ import { ComingDatesComponent } from './components/clinicDetails/coming-dates/co
     ClinicDetailsComponent,
     DoctorsTableComponent,
     ComingDatesComponent,
+    CalenderComponent,
+    CalenderPageComponent,
+    PatientCardComponent,
+    PatientDateCardComponent,
   ],
   imports: [
     BrowserModule,
@@ -67,6 +75,8 @@ import { ComingDatesComponent } from './components/clinicDetails/coming-dates/co
     CommonModule,
     NgbModalModule,
     FlatpickrModule.forRoot(),
+
+    BrowserAnimationsModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,

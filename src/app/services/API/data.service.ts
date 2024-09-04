@@ -4,6 +4,7 @@ import { BehaviorSubject } from 'rxjs';
 import { ClinicsDoctorsResponse } from 'src/app/Models/Clinics/ClinicDoctorsResponse/clinics-doctors-response';
 import { ClinicResponse } from 'src/app/Models/Clinics/clinicResponse/clinic-response';
 import { DateResponse } from 'src/app/Models/Dates/DateResponse/date-response';
+import { PatientDetailsResponse } from 'src/app/Models/patients/PatientDetailsResponse/patient-details-response';
 import { FullLoginResponse } from 'src/app/Models/Register/FullLogin/full-login-response';
 import { Login } from 'src/app/Models/Register/Login/Login.model';
 import { LoginResponse } from 'src/app/Models/Register/Login/LoginResponse.model';
@@ -124,6 +125,15 @@ export class DataService {
       },
       params: { page: page.toString(), filter: filter, attr: attr },
     });
+  }
+
+  showPatientDetails(id: number) {
+    return this.httpClient.get<PatientDetailsResponse>(
+      this.Url + 'show_patient_details',
+      {
+        params: { patientId: id },
+      }
+    );
   }
 
   addPatient(data: any) {

@@ -5,6 +5,11 @@ import { DateResponse } from 'src/app/Models/Dates/DateResponse/date-response';
 import { pagination } from 'src/app/Models/paginate/pagination';
 import { DataService } from 'src/app/services/API/data.service';
 
+
+import { Subject } from 'rxjs';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { EventColor } from 'calendar-utils';
+
 @Component({
   selector: 'app-clinic-details',
   templateUrl: './clinic-details.component.html',
@@ -34,7 +39,11 @@ export class ClinicDetailsComponent {
   clinicId!: number;
   isMobile: boolean = false;
 
-  constructor(private dataService: DataService, private route: ActivatedRoute) {
+  constructor(
+    private dataService: DataService,
+    private route: ActivatedRoute,
+    private modal: NgbModal
+  ) {
     this.clinicId = this.route.snapshot.params['id'];
   }
 
@@ -51,9 +60,7 @@ export class ClinicDetailsComponent {
 
   checkWidth(width: number) {
     if (width < 800) {
-      // this.doSomething();
       this.isMobile = true;
-      console.log('300');
     } else {
       this.isMobile = false;
     }
@@ -82,4 +89,5 @@ export class ClinicDetailsComponent {
         this.allDoctors = res;
       });
   }
+  //
 }

@@ -36,6 +36,7 @@ export class ComingDatesComponent {
 
   changePage() {
     setTimeout(() => {
+      console.log(this.paginate);
       this.paginationDetails.emit(this.paginate);
       this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
     }, 1);

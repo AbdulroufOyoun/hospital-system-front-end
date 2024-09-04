@@ -1,0 +1,31 @@
+.full-height{
+  height: 82vh;
+}
+/* .custom-scrollbar-js,
+.custom-scrollbar-css {
+  height: 200px;
+}
+ */
+
+/* Custom Scrollbar using CSS */
+.custom-scrollbar-css {
+  overflow-y: scroll;
+}
+
+/* scrollbar width */
+.custom-scrollbar-css::-webkit-scrollbar {
+  width: 5px;
+  height: 4px !important;
+}
+
+/* scrollbar track */
+.custom-scrollbar-css::-webkit-scrollbar-track {
+  background: #eee;
+}
+
+/* scrollbar handle */
+.custom-scrollbar-css::-webkit-scrollbar-thumb {
+  border-radius: 1rem;
+  background-color: #00d2ff;
+  background-image: linear-gradient(to top, #00d2ff 2%, #3a7bd5 98%);
+}
