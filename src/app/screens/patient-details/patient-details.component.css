@@ -1,4 +1,4 @@
-.full-height{
+.full-height {
   height: 82vh;
 }
 /* .custom-scrollbar-js,
@@ -10,6 +10,13 @@
 /* Custom Scrollbar using CSS */
 .custom-scrollbar-css {
   overflow-y: scroll;
+}
+
+.h-85 {
+  height: 86% !important;
+}
+.h-80 {
+  height: 80% !important;
 }
 
 /* scrollbar width */

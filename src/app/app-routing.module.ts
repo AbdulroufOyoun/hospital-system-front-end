@@ -7,6 +7,8 @@ import { PatientsComponent } from './screens/patients/patients.component';
 import { ClinicDetailsComponent } from './screens/clinic-details/clinic-details.component';
 import { CalenderPageComponent } from './screens/calender-page/calender-page.component';
 import { PatientDetailsComponent } from './screens/patient-details/patient-details.component';
+import { AdminDashboardComponent } from './screens/admin-dashboard/admin-dashboard.component';
+import { AttachmentComponent } from './screens/attachment/attachment.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -15,11 +17,13 @@ const routes: Routes = [
   { path: 'users', component: UsersComponent },
   { path: 'patients', component: PatientsComponent },
   { path: 'patient/:id', component: PatientDetailsComponent },
+  { path: 'attachment/:id', component: AttachmentComponent },
   { path: 'calender', component: CalenderPageComponent },
+  { path: 'dashboard', component: AdminDashboardComponent },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

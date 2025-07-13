@@ -38,7 +38,8 @@
 
           <td scope="row" class=" d-flex justify-content-center ">
             <div class=" d-flex justify-content-evenly w-100">
-              <button class="btn btn-outline-danger" (click)="open(content )">Delete</button>
+              <button class="btn btn-outline-danger" (click)="selectedClinic=record.id "
+                (click)="open(deleteContain)">Delete</button>
               <button class="btn btn-outline-primary" routerLink="/clinic/{{record.id}}">Details</button>
 
 
@@ -58,17 +59,13 @@
       </select>
     </div>
   </div>
-  <ng-template #content let-c="close" let-d="dismiss">
+  <ng-template #deleteContain let-c="close" let-d="dismiss">
     <div class="modal-header">
-      <h4 class="modal-title" id="modal-basic-title">Hi there!</h4>
+      <h4 class="modal-title" id="modal-basic-title">Delete Presence</h4>
       <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
     </div>
     <div class="modal-body">
-      <p *ngIf="selectedClinic" class="text-xl">Do you want to Delete <b
-          class="text-primary">{{selectedClinic.name}}</b>
-        with
-        name:
-        <b>{{selectedClinic.name}}</b> ?
+      <p class="text-xl">Do you want to Delete doctor Presence ?
       </p>
 
     </div>
@@ -79,23 +76,54 @@
   </ng-template>
   <ng-template #add_clinic let-c="close" let-d="dismiss">
     <div class="modal-header">
-      <h4 class="modal-title" id="modal-basic-title">Hi there!</h4>
+      <h4 class="modal-title" id="modal-basic-title">Add Doctor Presence</h4>
       <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
-        <label for="name" class="form-label">Name :</label>
-        <input [(ngModel)]="clinic" type="text" class="form-control" id="name" placeholder="Enter new clinic name"
-          required>
+    <form [formGroup]="myForm">
+      <div class="modal-body">
+        <div class="">
+          <select (click)="showAllDoctors()" class="form-select" formControlName="doctor_id">
+            <option [value]="null">Select Doctor</option>
+            <option *ngFor="let doctor of doctors" [ngValue]="doctor.id">{{doctor.name}}</option>
+          </select>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+
+          <div class="d-flex align-items-center justify-content-around">
+            <label for="start_time" class="form-label mx-2">Start at:</label>
+            <!-- <ngb-timepicker id="start_time" name="start_time" formControlName="start_time" required /> -->
+            <input type="time" id="start_time" name="start_time" formControlName="start_time" required>
+          </div>
+          <div class="d-flex align-items-center justify-content-around">
+            <label for="end_time" class="form-label mx-2">End at:</label>
+            <!-- <ngb-timepicker id="end_time" name="end_time" formControlName="end_time" required /> -->
+            <input type="time" id="end_time" name="end_time" formControlName="end_time" required>
+
+          </div>
+        </div>
+        <div>
+          <select class="form-select" formControlName="day">
+            <option [value]="null">Select Day</option>
+
+            <option [ngValue]="1">Sunday</option>
+            <option [ngValue]="2">Monday</option>
+            <option [ngValue]="3">Tuesday</option>
+            <option [ngValue]="4">Wednesday</option>
+            <option [ngValue]="5">Thursday</option>
+            <option [ngValue]="6">Friday</option>
+            <option [ngValue]="7">Saturday</option>
+          </select>
+        </div>
       </div>
-    </div>
-    <div class="modal-footer">
-      <button type="button" (click)="addClinic()" class="btn btn-outline-primary"
-        (click)="c('Save click')">Save</button>
-      <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
-    </div>
+      <div class="modal-footer">
+        <button type="button" (click)="addClinic(myForm)" class="btn btn-outline-primary"
+          (click)="c('Save click')">Save</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+      </div>
+    </form>
   </ng-template>
-  <div *ngFor="let alert of alerts">
-    <ngb-alert *ngIf="alert.message" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
-  </div>
+
+</div>
+<div *ngFor="let alert of alerts">
+  <ngb-alert *ngIf="alert.message" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
 </div>

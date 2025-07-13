@@ -14,7 +14,7 @@ import { LoginResponse } from './Models/Register/Login/LoginResponse.model';
 @Injectable()
 export class AuthInterceptorInterceptor implements HttpInterceptor {
   constructor(private dataService: DataService) {}
-  // dataService = inject(DataService);
+  // route = inject(Router);
 
   intercept(
     request: HttpRequest<unknown>,

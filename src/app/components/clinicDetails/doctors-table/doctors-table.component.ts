@@ -1,11 +1,47 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { NgbModalConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import {
+  Component,
+  EventEmitter,
+  Injectable,
+  Input,
+  Output,
+} from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import {
+  NgbModalConfig,
+  NgbModal,
+  NgbTimeAdapter,
+  NgbTimeStruct,
+} from '@ng-bootstrap/ng-bootstrap';
 import { Alert } from 'src/app/Models/alert';
 import { Clinic } from 'src/app/Models/Clinics/clinic';
 import { ClinicsDoctors } from 'src/app/Models/Clinics/ClinicDoctors/clinics-doctors';
 import { ClinicDate } from 'src/app/Models/Dates/Date/clinic-date';
 import { pagination } from 'src/app/Models/paginate/pagination';
 import { DataService } from 'src/app/services/API/data.service';
+
+const pad = (i: number): string => (i < 10 ? `0${i}` : `${i}`);
+
+@Injectable()
+export class NgbTimeStringAdapter extends NgbTimeAdapter<string> {
+  fromModel(value: string | null): NgbTimeStruct | null {
+    if (!value) {
+      return null;
+    }
+    const split = value.split(':');
+    return {
+      hour: parseInt(split[0], 10),
+      minute: parseInt(split[1], 10),
+      second: parseInt(split[2], 10),
+    };
+  }
+
+  toModel(time: NgbTimeStruct | null): string | null {
+    return time != null
+      ? `${pad(time.hour)}:${pad(time.minute)}:${pad(time.second)}`
+      : null;
+  }
+}
 
 @Component({
   selector: 'app-doctors-table',
@@ -19,21 +55,34 @@ export class DoctorsTableComponent {
   @Input() collectionSize!: number;
   @Input() records!: ClinicsDoctors[];
   pages!: number;
-  selectedClinic!: Clinic;
+  selectedClinic!: number;
   alerts!: Alert[];
   clinic!: string;
-
+  time!: '13:30:00';
+  myForm!: FormGroup;
+  clinicId: number;
+  doctors: any = [];
   constructor(
     config: NgbModalConfig,
     private modalService: NgbModal,
-    private dataService: DataService
+    private dataService: DataService,
+    private route: ActivatedRoute,
+    private fb: FormBuilder
   ) {
     config.backdrop = 'static';
     config.keyboard = false;
+    this.clinicId = this.route.snapshot.params['id'];
   }
 
   ngOnInit() {
     this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
+    this.myForm = this.fb.group({
+      clinic_id: [this.clinicId, [Validators.required]],
+      doctor_id: [null, Validators.required],
+      start_time: ['', Validators.required],
+      end_time: ['', Validators.required],
+      day: [null, Validators.required],
+    });
   }
 
   changePage() {
@@ -43,53 +92,54 @@ export class DoctorsTableComponent {
     }, 1);
   }
 
-  addClinic() {
-    // this.dataService.addClinic({ name: this.clinic }).subscribe(
-    //   (res: any) => {
-    //     this.records.push({ id: 0, name: this.clinic });
-    //     this.alerts = [
-    //       {
-    //         type: 'success',
-    //         message: res.message,
-    //       },
-    //     ];
-    //   },
-    //   (error: any) => {
-    //     this.alerts = [
-    //       {
-    //         type: 'danger',
-    //         message: error.error.message,
-    //       },
-    //     ];
-    //   }
-    // );
+  showAllDoctors() {
+    this.dataService.showAllDoctors().subscribe((res: any) => {
+      this.doctors = res.data;
+    });
+  }
+
+  addClinic(form: FormGroup) {
+    this.dataService.addDoctorPresence(form.value).subscribe(
+      (res: any) => {
+        // this.records.push({ id: 0, name: this.clinic });
+        this.alerts = [
+          {
+            type: 'success',
+            message: res.message,
+          },
+        ];
+      },
+      (error: any) => {
+        this.alerts = [
+          {
+            type: 'danger',
+            message: error.error.message,
+          },
+        ];
+      }
+    );
   }
 
   deleteClinic() {
-    // this.dataService.deleteClinic(this.selectedClinic.id).subscribe(
-    //   (res: any) => {
-    //     const index = this.records.findIndex(
-    //       (record) => record.id === this.selectedClinic.id
-    //     );
-    //     if (index !== -1) {
-    //       this.records.splice(index, 1);
-    //     }
-    //     this.alerts = [
-    //       {
-    //         type: 'success',
-    //         message: res.message,
-    //       },
-    //     ];
-    //   },
-    //   (error: any) => {
-    //     this.alerts = [
-    //       {
-    //         type: 'danger',
-    //         message: error.error.message,
-    //       },
-    //     ];
-    //   }
-    // );
+    this.dataService.deleteDoctorPresence(this.selectedClinic).subscribe(
+      (res: any) => {
+        // this.records.push({ id: 0, name: this.clinic });
+        this.alerts = [
+          {
+            type: 'success',
+            message: res.message,
+          },
+        ];
+      },
+      (error: any) => {
+        this.alerts = [
+          {
+            type: 'danger',
+            message: error.error.message,
+          },
+        ];
+      }
+    );
   }
   open(content: any) {
     this.modalService.open(content);

@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalConfig } from '@ng-bootstrap/ng-bootstrap';
 import { Alert } from 'src/app/Models/alert';
 import { Clinic } from 'src/app/Models/Clinics/clinic';
@@ -17,21 +19,36 @@ export class ComingDatesComponent {
   @Input() collectionSize: number = 1;
   @Input() records!: ClinicDate[];
   pages!: number;
-  selectedClinic!: Clinic;
+  selectedClinic!: number;
   alerts!: Alert[];
   clinic!: string;
-
+  myForm!: FormGroup;
+  doctors: any = [];
+  clinicId: number;
+  patients: any = [];
   constructor(
     config: NgbModalConfig,
     private modalService: NgbModal,
-    private dataService: DataService
+    private dataService: DataService,
+    private fb: FormBuilder,
+    private route: ActivatedRoute
   ) {
     config.backdrop = 'static';
     config.keyboard = false;
+    this.clinicId = this.route.snapshot.params['id'];
   }
 
   ngOnInit() {
     this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
+    this.myForm = this.fb.group({
+      clinic_id: [this.clinicId, [Validators.required]],
+      doctor_id: [null, Validators.required],
+      patient_id: [null, Validators.required],
+      start_time: ['', Validators.required],
+      salary: [null, Validators.required],
+      end_time: ['', Validators.required],
+      day: [null, Validators.required],
+    });
   }
 
   changePage() {
@@ -41,54 +58,58 @@ export class ComingDatesComponent {
       this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
     }, 1);
   }
-
-  addClinic() {
-    // this.dataService.addClinic({ name: this.clinic }).subscribe(
-    //   (res: any) => {
-    //     this.records.push({ id: 0, name: this.clinic });
-    //     this.alerts = [
-    //       {
-    //         type: 'success',
-    //         message: res.message,
-    //       },
-    //     ];
-    //   },
-    //   (error: any) => {
-    //     this.alerts = [
-    //       {
-    //         type: 'danger',
-    //         message: error.error.message,
-    //       },
-    //     ];
-    //   }
-    // );
+  showAllDoctors() {
+    this.dataService.showAllDoctors().subscribe((res: any) => {
+      this.doctors = res.data;
+    });
+  }
+  showAllPatient() {
+    this.dataService.showAllPatients(100, 1).subscribe((res: any) => {
+      this.patients = res.data;
+    });
+  }
+  addClinic(form: FormGroup) {
+    this.dataService.addPatientDate(form.value).subscribe(
+      (res: any) => {
+        // this.records.push({ id: 0, name: this.clinic });
+        this.alerts = [
+          {
+            type: 'success',
+            message: res.message,
+          },
+        ];
+      },
+      (error: any) => {
+        this.alerts = [
+          {
+            type: 'danger',
+            message: error.error.message,
+          },
+        ];
+      }
+    );
   }
 
   deleteClinic() {
-    // this.dataService.deleteClinic(this.selectedClinic.id).subscribe(
-    //   (res: any) => {
-    //     const index = this.records.findIndex(
-    //       (record) => record.id === this.selectedClinic.id
-    //     );
-    //     if (index !== -1) {
-    //       this.records.splice(index, 1);
-    //     }
-    //     this.alerts = [
-    //       {
-    //         type: 'success',
-    //         message: res.message,
-    //       },
-    //     ];
-    //   },
-    //   (error: any) => {
-    //     this.alerts = [
-    //       {
-    //         type: 'danger',
-    //         message: error.error.message,
-    //       },
-    //     ];
-    //   }
-    // );
+    this.dataService.deletePatientTime(this.selectedClinic).subscribe(
+      (res: any) => {
+        // this.records.push({ id: 0, name: this.clinic });
+        this.alerts = [
+          {
+            type: 'success',
+            message: res.message,
+          },
+        ];
+      },
+      (error: any) => {
+        this.alerts = [
+          {
+            type: 'danger',
+            message: error.error.message,
+          },
+        ];
+      }
+    );
   }
   open(content: any) {
     this.modalService.open(content);

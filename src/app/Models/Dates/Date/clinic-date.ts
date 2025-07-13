@@ -1,6 +1,7 @@
 import { Time } from '@angular/common';
 
 export interface ClinicDate {
+  id: number;
   doctor: string;
   doctor_id: number;
   patient: string;

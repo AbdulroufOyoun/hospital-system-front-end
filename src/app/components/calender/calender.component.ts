@@ -23,6 +23,7 @@ import {
 } from 'date-fns';
 import { Subject } from 'rxjs';
 import { EventColor } from 'calendar-utils';
+import { DataService } from 'src/app/services/API/data.service';
 
 const colors: Record<string, EventColor> = {
   red: {
@@ -46,7 +47,7 @@ const colors: Record<string, EventColor> = {
 })
 export class CalenderComponent {
   @ViewChild('modalContent', { static: true }) modalContent!: TemplateRef<any>;
-
+  constructor(private dataService: DataService) {}
   @Input() editAble: boolean = true;
 
   view: CalendarView = CalendarView.Month;
@@ -83,6 +84,25 @@ export class CalenderComponent {
 
   ngOnInit(): void {
     this.checkWidth(window.innerWidth);
+    this.showDates();
+  }
+  dates: any;
+  showDates() {
+    this.dataService.showPatientCalender().subscribe((res: any) => {
+      this.dates = res;
+      console.log(this.events);
+      this.events = res.data;
+      for (let i = 0; i < res.data.length; i++) {
+        res.data[i] = {
+          start: new Date(res.data[i].start),
+          end: new Date(res.data[i].end),
+          title: res.data[i].title,
+          color: { ...colors['yellow'] },
+          // actions: this.actions,
+        };
+      }
+      console.log(this.events);
+    });
   }
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
@@ -113,19 +133,19 @@ export class CalenderComponent {
     //   },
     //   draggable: true,
     // },
-    {
-      start: startOfDay(new Date()),
-      title: 'An event with no end date',
-      color: { ...colors['yellow'] },
-      actions: this.actions,
-    },
-    {
-      start: subDays(endOfMonth(new Date()), 3),
-      end: addDays(endOfMonth(new Date()), 3),
-      title: 'A long event that spans 2 months',
-      color: { ...colors['blue'] },
-      allDay: true,
-    },
+    // {
+    //   start: new Date('2025-07-28'),
+    //   title: 'An event with no end date',
+    //   color: { ...colors['yellow'] },
+    //   // actions: this.actions,
+    // },
+    // {
+    //   start: subDays(endOfMonth(new Date()), 3),
+    //   end: addDays(endOfMonth(new Date()), 3),
+    //   title: 'A long event that spans 2 months',
+    //   color: { ...colors['blue'] },
+    //   allDay: true,
+    // },
     // {
     //   start: addHours(startOfDay(new Date()), 2),
     //   end: addHours(new Date(), 2),
@@ -181,11 +201,12 @@ export class CalenderComponent {
   }
 
   addEvent(): void {
+    console.log(startOfDay(new Date()));
     this.events = [
       ...this.events,
       {
         title: 'New event',
-        start: startOfDay(new Date()),
+        start: new Date('2025-07-28'),
         end: endOfDay(new Date()),
         color: colors['red'],
         draggable: true,

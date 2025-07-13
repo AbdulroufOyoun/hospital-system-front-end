@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { Attachment } from 'src/app/Models/Attachments/Attachment';
+import { AttachmentResponse } from 'src/app/Models/Attachments/Attachment-reponse';
 import { ClinicsDoctorsResponse } from 'src/app/Models/Clinics/ClinicDoctorsResponse/clinics-doctors-response';
 import { ClinicResponse } from 'src/app/Models/Clinics/clinicResponse/clinic-response';
 import { DateResponse } from 'src/app/Models/Dates/DateResponse/date-response';
@@ -45,6 +47,11 @@ export class DataService {
     return this.httpClient.post(this.Url + 'signUp', data);
   }
 
+  logout() {
+    const response: any = this.httpClient.delete(this.Url + 'logout');
+    return response;
+  }
+
   private IsLoggedIn = new BehaviorSubject<boolean>(false);
   status() {
     const localData: any = localStorage.getItem('user');
@@ -85,6 +92,18 @@ export class DataService {
     });
   }
 
+  showAllDoctors() {
+    return this.httpClient.get(this.Url + 'show_all_doctors');
+  }
+  addDoctorPresence(data: any) {
+    return this.httpClient.post(this.Url + 'add_presence_doctor', data);
+  }
+
+  deleteDoctorPresence(patientId: number) {
+    return this.httpClient.delete(this.Url + 'delete_presence_doctor', {
+      params: { presenceId: patientId },
+    });
+  }
   showAllUsers(perPage: number, page: number) {
     return this.httpClient.get<UserResponse>(this.Url + 'show_all_users', {
       headers: {
@@ -136,6 +155,26 @@ export class DataService {
     );
   }
 
+  addPatentPCD(data: any, id: number) {
+    return this.httpClient.post(this.Url + 'add_illness_Attachment', data, {
+      params: { patient_id: id },
+    });
+  }
+  showPatientTimes(id: number) {
+    return this.httpClient.get<PatientDetailsResponse>(
+      this.Url + 'show_specific_patient_time',
+      {
+        params: { patientId: id },
+      }
+    );
+  }
+  showPatientCalender() {
+    return this.httpClient.get(this.Url + 'show_patient_calender');
+  }
+  addPatentReport(data: any) {
+    return this.httpClient.post(this.Url + 'add_report', data);
+  }
+
   addPatient(data: any) {
     return this.httpClient.post(this.Url + 'add_patient', data);
   }
@@ -143,6 +182,11 @@ export class DataService {
   deletePatient(patientId: number) {
     return this.httpClient.delete(this.Url + 'delete_patient', {
       params: { patientId: patientId },
+    });
+  }
+  deletePatientTime(dateId: number) {
+    return this.httpClient.delete(this.Url + 'delete_patient_time', {
+      params: { dateId: dateId },
     });
   }
 
@@ -159,6 +203,10 @@ export class DataService {
       },
       params: { page: page.toString() },
     });
+  }
+
+  showClinics() {
+    return this.httpClient.get<ClinicResponse>(this.Url + 'show_all_clinic');
   }
 
   searchClinic(searchParam: string) {
@@ -198,6 +246,24 @@ export class DataService {
         perPage: perPage.toString(),
       },
       params: { clinicId: clinicId, page: page.toString() },
+    });
+  }
+
+  addPatientDate(data: any) {
+    return this.httpClient.post(this.Url + 'add_patient_time', data);
+  }
+  // Patient Attachments
+  showPatientAttachments(reportId: number) {
+    return this.httpClient.get<AttachmentResponse>(
+      this.Url + 'show_patient_attachments',
+      {
+        params: { reportId: reportId },
+      }
+    );
+  }
+  addPatientAttachment(data: Attachment, reportId: number) {
+    return this.httpClient.post(this.Url + 'add_report_Attachment', data, {
+      params: { report_id: reportId },
     });
   }
 }

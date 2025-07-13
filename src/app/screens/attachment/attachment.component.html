@@ -1,0 +1,37 @@
+<app-side-bar class="side-bar">
+  <button class="btn btn-primary btn-lg m-3" (click)="open(addAttachment)"> Add Attachment</button>
+  <div class="d-flex flex-wrap justify-content-around mt-3">
+    <div class="card" style="width: 18rem;" *ngFor="let attachment of attachments">
+      <a href="{{attachment.file}}" target="_blank" download="{{attachment.file}}">
+        <img [src]="attachment.file" class="card-img-top" alt="...">
+      </a>
+
+      <div class="card-body">
+        <p class="card-text">{{attachment.description}}
+        </p>
+      </div>
+    </div>
+  </div>
+</app-side-bar>
+
+<ng-template #addAttachment let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Add Attachment</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <div class="mb-3">
+      <label for="exampleFormControlTextarea1" class="form-label">Description</label>
+      <textarea class="form-control" id="exampleFormControlTextarea1" [(ngModel)]="description" rows="3"></textarea>
+    </div>
+    <div class="input-group mb-3">
+      <input type="file" class="form-control" (change)="uploadImage($event)" id="inputGroupFile02">
+      <label class="input-group-text" for="inputGroupFile02">Upload</label>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-primary" (click)="addPatientAttachment()"
+      (click)="c('Save click')">Add</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+  </div>
+</ng-template>

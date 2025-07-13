@@ -32,8 +32,8 @@
   </div>
 </div>
 <br />
-<div class="d-flex flex-column flex-md-row justify-content-around">
-  <div [ngClass]="!isMobile&&editAble?'col-6':'w-100'" [ngSwitch]="view">
+<div class="d-flex flex-column flex-md-row justify-content-around h-100">
+  <div class="w-75" [ngSwitch]="view">
     <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="events"
       [refresh]="refresh" [activeDayIsOpen]="activeDayIsOpen" (dayClicked)="dayClicked($event.day)"
       (eventClicked)="handleEvent('Clicked', $event.event)" (eventTimesChanged)="eventTimesChanged($event)">
@@ -49,8 +49,8 @@
 
   <!-- Everything you see below is just for the demo, you don't need to include it in your app -->
 
-  <br /><br /><br />
-  <div *ngIf="editAble" [ngClass]="{'col-6 p-3':!isMobile}">
+  <!-- <br /><br /><br /> -->
+  <!-- <div *ngIf="editAble" [ngClass]="{'col-6 p-3':!isMobile}">
     <h3>
       Edit events
       <button class="btn btn-primary float-end" (click)="addEvent()">
@@ -63,9 +63,10 @@
       <table class="table table-bordered ">
         <thead>
           <tr>
-            <th>Title</th>
-            <!-- <th>Primary color</th> -->
-            <!-- <th>Secondary + text color</th> -->
+            <th>Title</th> -->
+  <!-- <th>Primary color</th> -->
+  <!-- <th>Secondary + text color</th> -->
+  <!-- <th>Day</th>
             <th>Starts at</th>
             <th>Ends at</th>
             <th>Remove</th>
@@ -76,24 +77,27 @@
           <tr *ngFor="let event of events">
             <td>
               <input type="text" class="form-control" [(ngModel)]="event.title" (keyup)="refresh.next()" />
-            </td>
-            <!-- <td>
+            </td> -->
+  <!-- <td>
           <input type="color" [(ngModel)]="event.color" (change)="refresh.next()" />
         </td> -->
-            <!-- <td>
+  <!-- <td>
           <input type="color" [(ngModel)]="event.color.secondary" (change)="refresh.next()" />
           <input type="color" [ngModel]="event.color.secondaryText ?? '#1e90ff'"
             (ngModelChange)="event.color.secondaryText = $event" (change)="refresh.next()" />
         </td> -->
-            <td>
+  <!-- <td>
               <input class="form-control" type="text" mwlFlatpickr [(ngModel)]="event.start"
                 (ngModelChange)="refresh.next()" [altInput]="true" [convertModelValue]="true" [enableTime]="true"
-                dateFormat="Y-m-dTH:i" altFormat="F j, Y H:i" placeholder="Not set" />
+                dateFormat="Y-m-d H:i" altFormat="Y-m-d H:i" placeholder="Not set" />
             </td>
             <td>
               <input class="form-control" type="text" mwlFlatpickr [(ngModel)]="event.end"
                 (ngModelChange)="refresh.next()" [altInput]="true" [convertModelValue]="true" [enableTime]="true"
-                dateFormat="Y-m-dTH:i" altFormat="F j, Y H:i" placeholder="Not set" />
+                dateFormat="Y-m-d H:i" altFormat="Y-m-d H:i" placeholder="Not set" />
+            </td>
+            <td>
+              <input type="date">
             </td>
             <td>
               <button class="btn btn-danger" (click)="deleteEvent(event)">
@@ -104,7 +108,7 @@
         </tbody>
       </table>
     </div>
-  </div>
+  </div> -->
 </div>
 <ng-template #modalContent let-close="close">
   <div class="modal-header">

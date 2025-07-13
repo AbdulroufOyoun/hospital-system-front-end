@@ -35,6 +35,10 @@ import { CalenderComponent } from './components/calender/calender.component';
 import { CalenderPageComponent } from './screens/calender-page/calender-page.component';
 import { PatientCardComponent } from './components/patient-card/patient-card.component';
 import { PatientDateCardComponent } from './components/patient-date-card/patient-date-card.component';
+import { DoctorDashboardComponent } from './screens/doctor-dashboard/doctor-dashboard.component';
+import { AdminDashboardComponent } from './screens/admin-dashboard/admin-dashboard.component';
+import { ReportsCardComponent } from './components/reports-card/reports-card.component';
+import { AttachmentComponent } from './screens/attachment/attachment.component';
 
 @NgModule({
   declarations: [
@@ -60,6 +64,10 @@ import { PatientDateCardComponent } from './components/patient-date-card/patient
     CalenderPageComponent,
     PatientCardComponent,
     PatientDateCardComponent,
+    DoctorDashboardComponent,
+    AdminDashboardComponent,
+    ReportsCardComponent,
+    AttachmentComponent,
   ],
   imports: [
     BrowserModule,
