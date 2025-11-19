@@ -95,6 +95,20 @@ export class DataService {
   showAllDoctors() {
     return this.httpClient.get(this.Url + 'show_all_doctors');
   }
+  showDoctorTimes(userId: number) {
+    return this.httpClient.get(this.Url + 'show_doctor_times', {
+      params: {
+        userId: userId,
+      },
+    });
+  }
+  showDoctorPresence(doctorId: number) {
+    return this.httpClient.get(this.Url + 'show_doctor_presence', {
+      params: {
+        userId: doctorId,
+      },
+    });
+  }
   addDoctorPresence(data: any) {
     return this.httpClient.post(this.Url + 'add_presence_doctor', data);
   }
@@ -120,7 +134,7 @@ export class DataService {
   }
 
   findUser(userId: number) {
-    return this.httpClient.get(this.Url + 'find_user', {
+    return this.httpClient.get<any>(this.Url + 'find_user', {
       params: { userId: userId },
     });
   }

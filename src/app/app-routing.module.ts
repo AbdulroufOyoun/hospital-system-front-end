@@ -9,12 +9,14 @@ import { CalenderPageComponent } from './screens/calender-page/calender-page.com
 import { PatientDetailsComponent } from './screens/patient-details/patient-details.component';
 import { AdminDashboardComponent } from './screens/admin-dashboard/admin-dashboard.component';
 import { AttachmentComponent } from './screens/attachment/attachment.component';
+import { DoctorDetailsComponent } from './screens/doctor-details/doctor-details.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'clinics', component: ClinicsComponent },
   { path: 'clinic/:id', component: ClinicDetailsComponent },
   { path: 'users', component: UsersComponent },
+  { path: 'user/:id', component: DoctorDetailsComponent },
   { path: 'patients', component: PatientsComponent },
   { path: 'patient/:id', component: PatientDetailsComponent },
   { path: 'attachment/:id', component: AttachmentComponent },

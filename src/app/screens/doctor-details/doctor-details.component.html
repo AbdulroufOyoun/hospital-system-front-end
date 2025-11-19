@@ -1,0 +1,79 @@
+<app-side-bar class="side-bar">
+
+  <div class="d-flex flex-column flex-md-row justify-content-around">
+    <div class="col-7 pt-2   full-height">
+      <div class="mb-2 bg-primary-subtle  rounded-5 p-4 h5 container">
+        <div class="d-flex row justify-content-evenly   ">
+          <div class="col">
+            <p>Name: {{doctor.name}}</p>
+            <p>ID: {{doctor.id_number}}</p>
+            <p>Specialization: {{doctor.specialization}}</p>
+          </div>
+          <div class="col">
+            <p>Email: {{doctor.email}}</p>
+            <p>Is Active: {{doctor.is_active}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="container pt-2 border h-85 rounded-5">
+        <div class="row">
+          <h2 class="text-center col-10">Doctor Presence</h2>
+          <div class="col-2">
+          </div>
+        </div>
+        <div class=" custom-scrollbar-css my-3 px-2 h-85 d-flex w-100 flex-wrap justify-content-around">
+          <table class="table table-striped border border-light-subtle rounded-3">
+            <thead>
+              <tr class="text-center">
+                <th scope="col">#</th>
+                <th scope="col">Clinic</th>
+                <th scope="col">Start</th>
+                <th scope="col">End</th>
+
+                <th scope="col">Day</th>
+
+                <!-- <th scope="col">Actions</th> -->
+              </tr>
+            </thead>
+            <tbody class="text-center">
+              <tr *ngFor="let record of presences">
+                <th>
+                  {{record.id }}
+                </th>
+                <th>
+                  {{ record.clinic }}
+                </th>
+                <th>
+                  {{ record.start_time }}
+                </th>
+                <th>
+                  {{ record.end_time }}
+                </th>
+                <th>
+                  {{ record.day }}
+                </th>
+
+                <!-- <td scope="row" class=" d-flex justify-content-center ">
+                  <div class=" d-flex justify-content-evenly w-100">
+
+
+                  </div>
+                </td> -->
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-4 bg-body  container pt-2  border  rounded-5 ">
+      <div class="row pe-3">
+        <h2 class="text-center col-10">Dates</h2>
+
+      </div>
+      <div class="full-height  custom-scrollbar-css my-3 px-3  ">
+        <app-patient-date-card *ngFor="let patientDate of patientDetails" [date]="patientDate"
+          class="m-1"></app-patient-date-card>
+      </div>
+    </div>
+  </div>
+</app-side-bar>

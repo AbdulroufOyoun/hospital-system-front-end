@@ -39,6 +39,7 @@ import { DoctorDashboardComponent } from './screens/doctor-dashboard/doctor-dash
 import { AdminDashboardComponent } from './screens/admin-dashboard/admin-dashboard.component';
 import { ReportsCardComponent } from './components/reports-card/reports-card.component';
 import { AttachmentComponent } from './screens/attachment/attachment.component';
+import { DoctorDetailsComponent } from './screens/doctor-details/doctor-details.component';
 
 @NgModule({
   declarations: [
@@ -68,6 +69,7 @@ import { AttachmentComponent } from './screens/attachment/attachment.component';
     AdminDashboardComponent,
     ReportsCardComponent,
     AttachmentComponent,
+    DoctorDetailsComponent,
   ],
   imports: [
     BrowserModule,

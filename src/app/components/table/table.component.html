@@ -6,10 +6,11 @@
   <thead>
     <tr class="text-center">
       <th scope="col">#</th>
-      <th scope="col">name</th>
-      <th scope="col">email</th>
-      <th scope="col">specialization</th>
-      <th scope="col">id_number</th>
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Specialization</th>
+      <th scope="col">Id Number</th>
+      <th scope="col">Role</th>
       <th scope="col">Actions</th>
     </tr>
   </thead>
@@ -24,13 +25,14 @@
       <td scope="row">{{ record.email  }}</td>
       <td scope="row">{{ record.specialization  }}</td>
       <td scope="row">{{ record.id_number }}</td>
+      <td scope="row">{{ record.role }}</td>
       <td scope="row" class=" d-flex justify-content-center">
         <div class="w-75 d-flex justify-content-around">
           <button class="btn btn-outline-danger" *ngIf="record.is_active"
             (click)="open(content ,record)">DisActive</button>
           <button class="btn btn-outline-primary" *ngIf="!record.is_active"
             (click)="open(content,record)">Active</button>
-          <button class="btn btn-outline-primary">Details</button>
+          <button class="btn btn-outline-primary" routerLink="/user/{{record.id}}">Details</button>
         </div>
       </td>
     </tr>
@@ -71,7 +73,7 @@
 </ng-template>
 <ng-template #add let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title">Hi there!</h4>
+    <h4 class="modal-title" id="modal-basic-title">Add User</h4>
     <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
   </div>
   <form [formGroup]="myForm">

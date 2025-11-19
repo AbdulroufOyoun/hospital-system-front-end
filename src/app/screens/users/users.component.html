@@ -8,7 +8,7 @@
     </div>
   </nav>
   <div class="container ">
-    <div class=" p-3 border border-3  rounded-4 ">
+    <div class=" p-3  border-3  rounded-4 ">
       <app-table *ngIf="allUsers" (paginationDetails)="userPagination($event)" [collectionSize]="allUsers.total"
         [records]="allUsers.data"></app-table>
     </div>

@@ -6,4 +6,5 @@ export interface ClinicsDoctors {
   start_time: Time;
   end_time: Time;
   day: string;
+  clinic: string;
 }

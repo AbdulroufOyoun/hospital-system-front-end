@@ -1,6 +1,6 @@
 <section class="h-100 gradient-form" style="background-color: #eee;">
   <nav class="navbar navbar-light bg-light">
-    <span class="navbar-brand mb-0 h1 btn ">eCommerce</span>
+    <span class="navbar-brand mb-0 h1 btn ">CRM</span>
   </nav>
   <app-loading [isLoading]="isLoading"></app-loading>
   <div class="container pt-5 ">
@@ -13,7 +13,7 @@
                 <div class="text-center">
                   <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/lotus.webp"
                     style="width: 185px;" alt="logo">
-                  <h4 class="mt-1 mb-5 pb-1">Welcome to our eCommerce</h4>
+                  <h4 class="mt-1 mb-5 pb-1">Welcome to our CRM</h4>
                 </div>
                 <form [formGroup]="myForm" (ngSubmit)="onSubmit(myForm)">
                   <p>Please login to your account</p>
@@ -28,7 +28,8 @@
                       class="form-control" />
                   </div>
                   <div *ngFor="let alert of alerts">
-                    <ngb-alert *ngIf="alert.message" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
+                    <ngb-alert *ngIf="alert.message" [type]="alert.type"
+                      (closed)="close(alert)">{{ alert.message }}</ngb-alert>
                   </div>
                   <div class="text-center py-1 mb-5 ">
                     <button class="btn btn-primary btn-block gradient-custom-2 mb-3 h-100" type="submit">Log
