@@ -15,11 +15,7 @@ import { Alert } from 'src/app/Models/alert';
 import { pagination } from 'src/app/Models/paginate/pagination';
 import { User } from 'src/app/Models/Users/users';
 import { DataService } from 'src/app/services/API/data.service';
-
-// export interface pagination {
-//   page: number;
-//   pageSize: number;
-// }
+import { ExportService } from 'src/app/services/export/export.service';
 
 @Component({
   selector: 'app-table',
@@ -35,22 +31,19 @@ export class TableComponent {
   selectedUser!: User;
   alerts!: Alert[];
   myForm!: FormGroup;
-  // is_users: boolean = false;
-  // is_clinics: boolean = false;
-  // clinic!: string;
 
   constructor(
     config: NgbModalConfig,
     private modalService: NgbModal,
     private dataService: DataService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private exportService: ExportService
   ) {
     config.backdrop = 'static';
     config.keyboard = false;
   }
 
   ngOnInit() {
-    console.log(this.paginate);
     this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
 
     this.myForm = this.fb.group({
@@ -129,5 +122,28 @@ export class TableComponent {
 
   close(alert: Alert) {
     this.alerts.splice(this.alerts.indexOf(alert), 1);
+  }
+
+  /**
+   * تصدير البيانات إلى CSV
+   */
+  exportToCSV(): void {
+    const headers = [
+      'id',
+      'name',
+      'email',
+      'specialization',
+      'id_number',
+      'role',
+      'is_active',
+    ];
+    this.exportService.exportToCSV(this.records, 'users', headers);
+  }
+
+  /**
+   * طباعة الجدول
+   */
+  printTable(): void {
+    this.exportService.printTable('users-table');
   }
 }

@@ -1,27 +1,160 @@
-# ClinicsCrm
+# نظام إدارة المستشفيات (Hospital CRM)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.14.
+نظام شامل لإدارة المستشفيات والعيادات يتضمن إدارة المستخدمين والمرضى والعيادات والمواعيد.
 
-## Development server
+## المميزات
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **إدارة المستخدمين**: إضافة وتعديل وإدارة المستخدمين (أطباء وموظفين)
+- **إدارة المرضى**: تسجيل وإدارة بيانات المرضى والتقارير الطبية
+- **إدارة العيادات**: إدارة العيادات والأطباء المرتبطين بها
+- **إدارة المواعيد**: جدولة ومتابعة مواعيد المرضى
+- **لوحة تحكم**: عرض إحصائيات شاملة ومخططات بيانية
+- **تصدير البيانات**: تصدير البيانات إلى CSV وطباعة التقارير
+- **واجهة متجاوبة**: تصميم متجاوب يعمل على جميع الأجهزة
 
-## Code scaffolding
+## المتطلبات
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Node.js (الإصدار 14 أو أحدث)
+- npm أو yarn
+- Angular CLI
 
-## Build
+## التثبيت
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1. استنساخ المستودع:
+```bash
+git clone <repository-url>
+cd clinics_crm
+```
 
-## Running unit tests
+2. تثبيت الحزم:
+```bash
+npm install
+# أو
+yarn install
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+3. إعداد ملفات البيئة:
+- تأكد من وجود ملف `src/environments/environment.ts`
+- قم بتحديث رابط API في الملف
 
-## Running end-to-end tests
+4. تشغيل المشروع:
+```bash
+ng serve
+# أو
+npm start
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+5. افتح المتصفح على:
+```
+http://localhost:4200
+```
 
-## Further help
+## البناء للإنتاج
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+ng build --configuration production
+```
+
+## البنية
+
+```
+src/
+├── app/
+│   ├── components/          # المكونات المشتركة
+│   │   ├── table/          # مكون الجدول
+│   │   ├── side-bar/       # القائمة الجانبية
+│   │   └── ...
+│   ├── screens/            # صفحات التطبيق
+│   │   ├── login/          # صفحة تسجيل الدخول
+│   │   ├── admin-dashboard/ # لوحة التحكم
+│   │   └── ...
+│   ├── services/           # الخدمات
+│   │   ├── API/           # خدمة API
+│   │   └── export/        # خدمة التصدير
+│   ├── guards/            # Route Guards
+│   │   ├── auth.guard.ts  # حماية المصادقة
+│   │   └── role.guard.ts  # حماية الصلاحيات
+│   └── Models/            # النماذج والواجهات
+├── assets/                # الملفات الثابتة
+└── environments/         # ملفات البيئة
+```
+
+## API
+
+### رابط API الافتراضي
+```
+http://127.0.0.1:8000/api/
+```
+
+يمكن تحديث الرابط في ملف `src/environments/environment.ts`
+
+### Endpoints الرئيسية
+
+- `POST /login` - تسجيل الدخول
+- `POST /signUp` - تسجيل مستخدم جديد
+- `GET /show_all_users` - عرض جميع المستخدمين
+- `GET /show_all_patients` - عرض جميع المرضى
+- `GET /show_clinic` - عرض العيادات
+- `POST /add_patient_time` - إضافة موعد مريض
+
+## الأمان
+
+- **Route Guards**: حماية المسارات التي تتطلب تسجيل الدخول
+- **Role Guards**: التحقق من صلاحيات المستخدم
+- **Auth Interceptor**: إضافة التوكن تلقائياً لجميع الطلبات
+- **Token Management**: إدارة آمنة لتوكنات المصادقة
+
+## التطوير
+
+### إضافة مكون جديد
+
+```bash
+ng generate component components/my-component
+```
+
+### إضافة خدمة جديدة
+
+```bash
+ng generate service services/my-service
+```
+
+## الاختبار
+
+```bash
+ng test
+```
+
+## المساهمة
+
+1. Fork المشروع
+2. إنشاء فرع للميزة (`git checkout -b feature/AmazingFeature`)
+3. Commit التغييرات (`git commit -m 'Add some AmazingFeature'`)
+4. Push إلى الفرع (`git push origin feature/AmazingFeature`)
+5. فتح Pull Request
+
+## الترخيص
+
+هذا المشروع مرخص تحت [MIT License](LICENSE)
+
+## الدعم
+
+للحصول على الدعم، يرجى فتح issue في المستودع.
+
+## المميزات المضافة
+
+- ✅ **Toast Notifications**: نظام إشعارات حديث ومرن
+- ✅ **Error Handling**: معالجة مركزية للأخطاء مع رسائل واضحة
+- ✅ **Custom Validators**: validators مخصصة للتحقق من البيانات
+- ✅ **Empty States**: حالات فارغة محسّنة للجداول
+- ✅ **Lazy Loading**: تحميل lazy للمسارات لتحسين الأداء
+- ✅ **Caching**: تخزين مؤقت للبيانات لتحسين الأداء
+- ✅ **Type Safety**: تحسين type safety مع TypeScript strict mode
+- ✅ **Accessibility**: دعم ARIA labels و keyboard navigation
+
+## التحديثات القادمة
+
+- [ ] إضافة Dark Mode
+- [ ] Virtual Scrolling للجداول الكبيرة
+- [ ] Unit Tests و E2E Tests
+- [ ] Internationalization (i18n)
+- [ ] PWA Support

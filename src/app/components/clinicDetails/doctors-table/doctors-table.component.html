@@ -1,129 +1,176 @@
-<div class="d-flex justify-content-center w-100 ">
-
-  <div class="w-90">
-    <div class="d-flex justify-content-between">
-      <h3>Clinic Doctors</h3>
-      <button (click)="openAdd(add_clinic)" class="btn btn-primary my-2 w-25">Add</button>
+<div class="p-4">
+  <div class="d-flex justify-content-between align-items-center mb-4 px-2 flex-wrap gap-2">
+    <h5 class="mb-0 fw-bold text-primary ps-2">
+      <i class="fa-solid fa-user-doctor me-2" aria-hidden="true"></i>Clinic Doctors
+    </h5>
+    <div class="d-flex gap-2 flex-wrap">
+      <button (click)="exportToCSV()" class="btn btn-sm btn-outline-success" aria-label="تصدير البيانات إلى CSV">
+        <i class="fa-solid fa-file-csv me-1" aria-hidden="true"></i>Export CSV
+      </button>
+      <button (click)="printTable()" class="btn btn-sm btn-outline-info" aria-label="طباعة الجدول">
+        <i class="fa-solid fa-print me-1" aria-hidden="true"></i>Print
+      </button>
+      <button (click)="openAdd(add_clinic)" class="btn btn-sm btn-primary" aria-label="إضافة طبيب">
+        <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add Doctor
+      </button>
     </div>
-    <table class="table table-striped border border-light-subtle rounded-3">
-      <thead>
-        <tr class="text-center">
-          <th scope="col">#</th>
-          <th scope="col">Doctor</th>
-          <th scope="col">Start</th>
-          <th scope="col">End</th>
-
-          <th scope="col">Day</th>
-
-          <th scope="col">Actions</th>
-        </tr>
-      </thead>
-      <tbody class="text-center">
-        <tr *ngFor="let record of records">
-          <th>
-            {{record.id }}
-          </th>
-          <th>
-            {{ record.doctor }}
-          </th>
-          <th>
-            {{ record.start_time }}
-          </th>
-          <th>
-            {{ record.end_time }}
-          </th>
-          <th>
-            {{ record.day }}
-          </th>
-
-          <td scope="row" class=" d-flex justify-content-center ">
-            <div class=" d-flex justify-content-evenly w-100">
-              <button class="btn btn-outline-danger" (click)="selectedClinic=record.id "
-                (click)="open(deleteContain)">Delete</button>
-              <button class="btn btn-outline-primary" routerLink="/clinic/{{record.id}}">Details</button>
-
-
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="d-flex justify-content-between p-2">
-      <ngb-pagination [collectionSize]="pages" (click)="changePage()" [(page)]="paginate.page"
-        (pageSize)="paginate.pageSize">
-      </ngb-pagination>
+  </div>
+  <div class="card shadow-sm rounded-custom border-0">
+    <div class="table-responsive">
+      <table id="doctors-table" class="table table-hover mb-0" role="table" aria-label="جدول الأطباء">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 60px;">#</th>
+            <th scope="col">Doctor</th>
+            <th scope="col">Start Time</th>
+            <th scope="col">End Time</th>
+            <th scope="col">Day</th>
+            <th scope="col" class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let record of records; let i = index" class="align-middle">
+            <td class="fw-semibold text-secondary" data-label="#">{{ (paginate.page - 1) * paginate.pageSize + i + 1 }}
+            </td>
+            <td>
+              <div class="d-flex align-items-center">
+                <div class="me-2">
+                  <i class="fa-solid fa-user-doctor text-primary"></i>
+                </div>
+                <span class="fw-medium">{{ record.doctor }}</span>
+              </div>
+            </td>
+            <td>
+              <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">
+                <i class="fa-solid fa-clock me-1"></i>{{ record.start_time }}
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill">
+                <i class="fa-solid fa-clock me-1"></i>{{ record.end_time }}
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-info-subtle text-info px-3 py-2 rounded-pill">
+                {{ record.day }}
+              </span>
+            </td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-sm btn-outline-danger" (click)="selectedClinic=record.id"
+                  (click)="open(deleteContain)" title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-primary" routerLink="/clinic/{{record.id}}" title="Details">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="d-flex justify-content-between align-items-center mt-4 p-3 bg-white rounded-custom shadow-sm">
+    <ngb-pagination [collectionSize]="pages" (click)="changePage()" [(page)]="paginate.page"
+      (pageSize)="paginate.pageSize" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" class="mb-0">
+    </ngb-pagination>
+    <div class="d-flex align-items-center gap-2">
+      <label class="mb-0 text-secondary fw-medium">Items per page:</label>
       <select class="form-select" (change)="changePage()" style="width: auto" [(ngModel)]="paginate.pageSize">
-        <option selected [ngValue]="5">5 items per page</option>
-        <option [ngValue]="10">10 items per page</option>
+        <option selected [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
       </select>
     </div>
   </div>
-  <ng-template #deleteContain let-c="close" let-d="dismiss">
-    <div class="modal-header">
-      <h4 class="modal-title" id="modal-basic-title">Delete Presence</h4>
-      <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
-    </div>
-    <div class="modal-body">
-      <p class="text-xl">Do you want to Delete doctor Presence ?
+  <div *ngFor="let alert of alerts">
+    <ngb-alert *ngIf="alert.message" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
+  </div>
+</div>
+<ng-template #deleteContain let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      <i class="fa-solid fa-trash text-danger me-2"></i>Delete Doctor Presence
+    </h4>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <div class="text-center mb-4">
+      <div class="mb-3"
+        style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #EF4444 0%, #F87171 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+        <i class="fa-solid fa-exclamation-triangle fa-2x text-white"></i>
+      </div>
+      <p class="mb-2" style="font-size: 1.1rem;">
+        Are you sure you want to delete this doctor's presence?
       </p>
-
+      <div class="alert alert-warning mt-3 rounded-custom">
+        <i class="fa-solid fa-exclamation-circle me-2"></i>
+        This action cannot be undone!
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Cancel</button>
+    <button type="button" class="btn btn-danger" (click)="deleteClinic()" (click)="c('Save click')">
+      <i class="fa-solid fa-trash me-2"></i>Delete
+    </button>
+  </div>
+</ng-template>
+<ng-template #add_clinic let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      <i class="fa-solid fa-user-plus me-2"></i>Add Doctor Presence
+    </h4>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <form [formGroup]="myForm">
+    <div class="modal-body">
+      <div class="mb-3">
+        <label for="doctorSelect" class="form-label">
+          <i class="fa-solid fa-user-doctor me-2 text-primary"></i>Select Doctor
+        </label>
+        <select (click)="showAllDoctors()" class="form-select" formControlName="doctor_id" id="doctorSelect" required>
+          <option [value]="null">Select Doctor</option>
+          <option *ngFor="let doctor of doctors" [ngValue]="doctor.id">{{doctor.name}}</option>
+        </select>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="start_time" class="form-label">
+            <i class="fa-solid fa-clock me-2 text-primary"></i>Start Time
+          </label>
+          <input type="time" id="start_time" name="start_time" class="form-control" formControlName="start_time"
+            required>
+        </div>
+        <div class="col-md-6">
+          <label for="end_time" class="form-label">
+            <i class="fa-solid fa-clock me-2 text-primary"></i>End Time
+          </label>
+          <input type="time" id="end_time" name="end_time" class="form-control" formControlName="end_time" required>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="daySelect" class="form-label">
+          <i class="fa-solid fa-calendar me-2 text-primary"></i>Select Day
+        </label>
+        <select class="form-select" formControlName="day" id="daySelect" required>
+          <option [value]="null">Select Day</option>
+          <option [ngValue]="1">Sunday</option>
+          <option [ngValue]="2">Monday</option>
+          <option [ngValue]="3">Tuesday</option>
+          <option [ngValue]="4">Wednesday</option>
+          <option [ngValue]="5">Thursday</option>
+          <option [ngValue]="6">Friday</option>
+          <option [ngValue]="7">Saturday</option>
+        </select>
+      </div>
     </div>
     <div class="modal-footer">
-      <button type="button" class="btn btn-danger" (click)="deleteClinic()" (click)="c('Save click')">Delete</button>
-      <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Cancel</button>
+      <button type="button" (click)="addClinic(myForm)" class="btn btn-primary" (click)="c('Save click')">
+        <i class="fa-solid fa-save me-2"></i>Save
+      </button>
     </div>
-  </ng-template>
-  <ng-template #add_clinic let-c="close" let-d="dismiss">
-    <div class="modal-header">
-      <h4 class="modal-title" id="modal-basic-title">Add Doctor Presence</h4>
-      <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
-    </div>
-    <form [formGroup]="myForm">
-      <div class="modal-body">
-        <div class="">
-          <select (click)="showAllDoctors()" class="form-select" formControlName="doctor_id">
-            <option [value]="null">Select Doctor</option>
-            <option *ngFor="let doctor of doctors" [ngValue]="doctor.id">{{doctor.name}}</option>
-          </select>
-        </div>
-        <div class="d-flex justify-content-between my-3">
-
-          <div class="d-flex align-items-center justify-content-around">
-            <label for="start_time" class="form-label mx-2">Start at:</label>
-            <!-- <ngb-timepicker id="start_time" name="start_time" formControlName="start_time" required /> -->
-            <input type="time" id="start_time" name="start_time" formControlName="start_time" required>
-          </div>
-          <div class="d-flex align-items-center justify-content-around">
-            <label for="end_time" class="form-label mx-2">End at:</label>
-            <!-- <ngb-timepicker id="end_time" name="end_time" formControlName="end_time" required /> -->
-            <input type="time" id="end_time" name="end_time" formControlName="end_time" required>
-
-          </div>
-        </div>
-        <div>
-          <select class="form-select" formControlName="day">
-            <option [value]="null">Select Day</option>
-
-            <option [ngValue]="1">Sunday</option>
-            <option [ngValue]="2">Monday</option>
-            <option [ngValue]="3">Tuesday</option>
-            <option [ngValue]="4">Wednesday</option>
-            <option [ngValue]="5">Thursday</option>
-            <option [ngValue]="6">Friday</option>
-            <option [ngValue]="7">Saturday</option>
-          </select>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" (click)="addClinic(myForm)" class="btn btn-outline-primary"
-          (click)="c('Save click')">Save</button>
-        <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
-      </div>
-    </form>
-  </ng-template>
-
-</div>
-<div *ngFor="let alert of alerts">
-  <ngb-alert *ngIf="alert.message" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
-</div>
+  </form>
+</ng-template>

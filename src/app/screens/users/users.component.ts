@@ -45,8 +45,6 @@ export class UsersComponent {
   findUser(user: any) {
     this.dataService.findUser(user.item.id).subscribe((res: any) => {
       this.allUsers.data = [res.data];
-      console.log(res.data);
-      console.log(this.allUsers.data);
     });
   }
   formatter = (user: SearchUser) => user.name;

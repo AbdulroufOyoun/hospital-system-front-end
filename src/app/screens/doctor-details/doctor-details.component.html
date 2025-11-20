@@ -5,13 +5,13 @@
       <div class="mb-2 bg-primary-subtle  rounded-5 p-4 h5 container">
         <div class="d-flex row justify-content-evenly   ">
           <div class="col">
-            <p>Name: {{doctor.name}}</p>
-            <p>ID: {{doctor.id_number}}</p>
-            <p>Specialization: {{doctor.specialization}}</p>
+            <p>Name: {{doctor?.name || 'N/A'}}</p>
+            <p>ID: {{doctor?.id_number || 'N/A'}}</p>
+            <p>Specialization: {{doctor?.specialization || 'N/A'}}</p>
           </div>
           <div class="col">
-            <p>Email: {{doctor.email}}</p>
-            <p>Is Active: {{doctor.is_active}}</p>
+            <p>Email: {{doctor?.email || 'N/A'}}</p>
+            <p>Is Active: {{doctor?.is_active ? 'Yes' : 'No'}}</p>
           </div>
         </div>
       </div>

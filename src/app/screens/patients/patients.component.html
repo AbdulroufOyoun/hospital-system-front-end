@@ -1,28 +1,56 @@
 <app-side-bar class="side-bar">
-  <nav class="container pb-5 h3">
-    <label for="typeahead-template" class="col-xs-3 col-sm-auto col-form-label  ">Search for a Patients:</label>
-    <div class="input-group mb-3">
-
-      <select (ngModelChange)="attr = $event" [(ngModel)]="attr" class="form-select border border-primary-subtle col-1"
-        aria-label="Default select example">
-        <option value="id_number">ID number</option>
-        <option value="phone">Phone</option>
-        <option value="address">Address</option>
-        <option value="birthday">Birthday</option>
-      </select>
-
-      <input id="typeahead-template" type="text" *ngIf="attr !== 'birthday'" class="form-control w-75"
-        [(ngModel)]="searchParam" (input)="getPatients(pagination.pageSize, pagination.page)" placeholder="Search" />
-
-      <input id="typeahead-template" type="date" *ngIf="attr === 'birthday'" class="form-control w-75"
-        [(ngModel)]="searchParam" (change)="getPatients(pagination.pageSize, pagination.page)"
-        placeholder="Search of Date" />
+  <div class="container-fluid">
+    <div class="mb-4">
+      <h2 class="fw-bold text-primary mb-2">
+        <i class="fa-solid fa-hospital-user me-2"></i>Patients Management
+      </h2>
+      <p class="text-secondary">Search and manage all patients in the system</p>
     </div>
-  </nav>
-  <div class="container ">
-    <div class=" p-3  border-3  rounded-4 ">
-      <app-patients-table *ngIf="patients" (paginationDetails)="PatientsPagination($event)"
-        [collectionSize]="patients.total" [records]="patients.data"></app-patients-table>
+
+    <div class="card shadow-custom rounded-custom border-0 mb-4">
+      <div class="card-body p-4">
+        <label for="searchAttribute" class="form-label fw-semibold mb-3">
+          <i class="fa-solid fa-filter me-2 text-primary"></i>Search Patients By
+        </label>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <select (ngModelChange)="attr = $event" [(ngModel)]="attr" class="form-select form-select-lg"
+              id="searchAttribute" aria-label="Search attribute">
+              <option value="id_number">
+                <i class="fa-solid fa-id-card"></i> ID Number
+              </option>
+              <option value="phone">Phone Number</option>
+              <option value="address">Address</option>
+              <option value="birthday">Birthday</option>
+            </select>
+          </div>
+          <div class="col-md-7">
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="fa-solid fa-search text-primary"></i>
+              </span>
+              <input id="typeahead-template" type="text" *ngIf="attr !== 'birthday'" class="form-control border-start-0"
+                [(ngModel)]="searchParam" (input)="getPatients(pagination.pageSize, pagination.page)"
+                placeholder="Enter search term..." />
+              <input id="typeahead-template" type="date" *ngIf="attr === 'birthday'" class="form-control border-start-0"
+                [(ngModel)]="searchParam" (change)="getPatients(pagination.pageSize, pagination.page)"
+                placeholder="Select date" />
+            </div>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-primary w-100 h-100" (click)="getPatients(pagination.pageSize, pagination.page)">
+              <i class="fa-solid fa-search me-2"></i>Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-custom rounded-custom border-0">
+      <div class="card-body p-0">
+        <app-patients-table *ngIf="patients" (paginationDetails)="PatientsPagination($event)"
+          [collectionSize]="patients.total" [records]="patients.data"></app-patients-table>
+      </div>
     </div>
   </div>
 </app-side-bar>

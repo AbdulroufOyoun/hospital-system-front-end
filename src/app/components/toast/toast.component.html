@@ -1,0 +1,18 @@
+<div class="toast-container" aria-live="polite" aria-atomic="true">
+  <div *ngFor="let notification of notifications" class="toast" [ngClass]="getNotificationClass(notification.type)"
+    role="alert" [attr.aria-live]="notification.type === 'error' ? 'assertive' : 'polite'" [attr.aria-atomic]="true">
+    <div class="toast-content">
+      <div class="toast-icon">
+        <i class="fa-solid" [ngClass]="getNotificationIcon(notification.type)" aria-hidden="true"></i>
+      </div>
+      <div class="toast-body">
+        <div *ngIf="notification.title" class="toast-title">{{ notification.title }}</div>
+        <div class="toast-message">{{ notification.message }}</div>
+      </div>
+      <button *ngIf="notification.dismissible" type="button" class="toast-close" (click)="dismiss(notification.id)"
+        aria-label="Close notification">
+        <i class="fa-solid fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</div>

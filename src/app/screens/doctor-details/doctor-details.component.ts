@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { ClinicsDoctors } from 'src/app/Models/Clinics/ClinicDoctors/clinics-doctors';
 import { PatientDate } from 'src/app/Models/patients/PatientDate/patient-date';
 import { User } from 'src/app/Models/Users/users';
+import { UserResponse } from 'src/app/Models/Users/UsersResponse/user-response';
 import { DataService } from 'src/app/services/API/data.service';
 
 @Component({
@@ -12,9 +13,9 @@ import { DataService } from 'src/app/services/API/data.service';
 })
 export class DoctorDetailsComponent {
   doctorId: number;
-  doctor!: User;
-  presences!: ClinicsDoctors[];
-  patientDetails!: PatientDate[];
+  doctor: User | null = null;
+  presences: ClinicsDoctors[] = [];
+  patientDetails: PatientDate[] = [];
   constructor(private dataService: DataService, private route: ActivatedRoute) {
     this.doctorId = this.route.snapshot.params['id'];
   }
@@ -25,8 +26,9 @@ export class DoctorDetailsComponent {
     this.getTimes();
   }
   getDoctor() {
-    this.dataService.findUser(this.doctorId).subscribe((res) => {
-      this.doctor = res.data;
+    this.dataService.findUser(this.doctorId).subscribe((res: UserResponse) => {
+      this.doctor =
+        res.data && res.data.length > 0 ? res.data[0] : ({} as User);
     });
   }
   getPresences() {

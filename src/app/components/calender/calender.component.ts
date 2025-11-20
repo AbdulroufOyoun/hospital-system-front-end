@@ -90,7 +90,6 @@ export class CalenderComponent {
   showDates() {
     this.dataService.showPatientCalender().subscribe((res: any) => {
       this.dates = res;
-      console.log(this.events);
       this.events = res.data;
       for (let i = 0; i < res.data.length; i++) {
         res.data[i] = {
@@ -98,10 +97,8 @@ export class CalenderComponent {
           end: new Date(res.data[i].end),
           title: res.data[i].title,
           color: { ...colors['yellow'] },
-          // actions: this.actions,
         };
       }
-      console.log(this.events);
     });
   }
   @HostListener('window:resize', ['$event'])
@@ -112,7 +109,6 @@ export class CalenderComponent {
   checkWidth(width: number) {
     if (width < 800) {
       this.isMobile = true;
-      console.log('300');
     } else {
       this.isMobile = false;
     }
@@ -201,7 +197,6 @@ export class CalenderComponent {
   }
 
   addEvent(): void {
-    console.log(startOfDay(new Date()));
     this.events = [
       ...this.events,
       {

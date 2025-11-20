@@ -1,22 +1,37 @@
-    .gradient-custom-2 {
-/* fallback for old browsers */
-background: #fccb90;
+.gradient-custom-2 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+}
 
-/* Chrome 10-25, Safari 5.1-6 */
-background: -webkit-linear-gradient(to right, #9bdfff,  #67C6E3, #4d96e4, #5356FF);
-
-/* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-background: linear-gradient(to right, #9bdfff,  #67C6E3, #4d96e4, #5356FF);
+.gradient-custom-2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(79, 70, 229, 0.9) 0%,
+    rgba(99, 102, 241, 0.9) 100%
+  );
+  opacity: 0.95;
 }
 
 @media (min-width: 768px) {
-.gradient-form {
-height: 100vh !important;
+  .gradient-form {
+    min-height: 100vh !important;
+  }
 }
-}
+
 @media (min-width: 769px) {
-.gradient-custom-2 {
-border-top-right-radius: .3rem;
-border-bottom-right-radius: .3rem;
+  .gradient-custom-2 {
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+  }
 }
+
+.shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }

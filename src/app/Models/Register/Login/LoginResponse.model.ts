@@ -3,5 +3,5 @@ export interface LoginResponse {
   email: string;
   token: string;
   token_expire_at: Date;
-  role: [];
+  role: string[];
 }

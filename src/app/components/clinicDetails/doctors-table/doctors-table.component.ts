@@ -19,6 +19,8 @@ import { ClinicsDoctors } from 'src/app/Models/Clinics/ClinicDoctors/clinics-doc
 import { ClinicDate } from 'src/app/Models/Dates/Date/clinic-date';
 import { pagination } from 'src/app/Models/paginate/pagination';
 import { DataService } from 'src/app/services/API/data.service';
+import { ExportService } from 'src/app/services/export/export.service';
+import { User } from 'src/app/Models/Users/users';
 
 const pad = (i: number): string => (i < 10 ? `0${i}` : `${i}`);
 
@@ -61,13 +63,14 @@ export class DoctorsTableComponent {
   time!: '13:30:00';
   myForm!: FormGroup;
   clinicId: number;
-  doctors: any = [];
+  doctors: User[] = [];
   constructor(
     config: NgbModalConfig,
     private modalService: NgbModal,
     private dataService: DataService,
     private route: ActivatedRoute,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private exportService: ExportService
   ) {
     config.backdrop = 'static';
     config.keyboard = false;
@@ -93,8 +96,8 @@ export class DoctorsTableComponent {
   }
 
   showAllDoctors() {
-    this.dataService.showAllDoctors().subscribe((res: any) => {
-      this.doctors = res.data;
+    this.dataService.showAllDoctors().subscribe((res) => {
+      this.doctors = res.data || [];
     });
   }
 
@@ -150,5 +153,20 @@ export class DoctorsTableComponent {
 
   close(alert: Alert) {
     this.alerts.splice(this.alerts.indexOf(alert), 1);
+  }
+
+  /**
+   * تصدير البيانات إلى CSV
+   */
+  exportToCSV(): void {
+    const headers = ['id', 'doctor.name', 'start_time', 'end_time', 'day'];
+    this.exportService.exportToCSV(this.records, 'doctors', headers);
+  }
+
+  /**
+   * طباعة الجدول
+   */
+  printTable(): void {
+    this.exportService.printTable('doctors-table');
   }
 }

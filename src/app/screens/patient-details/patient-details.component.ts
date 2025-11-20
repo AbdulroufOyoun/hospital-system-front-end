@@ -90,7 +90,36 @@ export class PatientDetailsComponent {
     });
   }
   addPatientDate(form: FormGroup) {
-    this.dataService.addPatientDate(form.value).subscribe((res) => {
+    // Format time to H:i format (HH:MM) without seconds
+    const formValue = { ...form.value };
+
+    // Convert start_time from HH:MM:SS to HH:MM
+    if (formValue.start_time) {
+      if (typeof formValue.start_time === 'string') {
+        // If it's a string like "13:30:00", extract "13:30"
+        formValue.start_time = formValue.start_time.substring(0, 5);
+      } else if (formValue.start_time.hour !== undefined) {
+        // If it's an NgbTimeStruct object, format it as HH:MM
+        formValue.start_time = `${pad(formValue.start_time.hour)}:${pad(
+          formValue.start_time.minute
+        )}`;
+      }
+    }
+
+    // Convert end_time from HH:MM:SS to HH:MM
+    if (formValue.end_time) {
+      if (typeof formValue.end_time === 'string') {
+        // If it's a string like "14:30:00", extract "14:30"
+        formValue.end_time = formValue.end_time.substring(0, 5);
+      } else if (formValue.end_time.hour !== undefined) {
+        // If it's an NgbTimeStruct object, format it as HH:MM
+        formValue.end_time = `${pad(formValue.end_time.hour)}:${pad(
+          formValue.end_time.minute
+        )}`;
+      }
+    }
+
+    this.dataService.addPatientDate(formValue).subscribe((res) => {
       this.getPatient();
     });
   }

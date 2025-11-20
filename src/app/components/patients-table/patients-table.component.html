@@ -1,123 +1,196 @@
-<div class="w-50">
-  <button (click)="openAdd(add)" class="btn btn-primary my-2 w-25">Add</button>
+<div
+  class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center m-3 mb-md-4 gap-2 px-2 px-md-0">
+  <h4 class="mb-0 fw-bold text-primary ps-2 ps-md-0">
+    <i class="fa-solid fa-hospital-user me-2" aria-hidden="true"></i>Patients Management
+  </h4>
+  <div class="d-flex gap-2 flex-wrap">
+    <button (click)="exportToCSV()" class="btn btn-outline-success" aria-label="تصدير البيانات إلى CSV">
+      <i class="fa-solid fa-file-csv me-2" aria-hidden="true"></i>Export CSV
+    </button>
+    <button (click)="printTable()" class="btn btn-outline-info" aria-label="طباعة الجدول">
+      <i class="fa-solid fa-print me-2" aria-hidden="true"></i>Print
+    </button>
+    <button (click)="openAdd(add)" class="btn btn-primary" aria-label="إضافة مريض جديد">
+      <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Add New Patient
+    </button>
+  </div>
 </div>
-<table class="table table-striped border border-light-subtle rounded-3">
-  <thead>
-    <tr class="text-center">
-      <th scope="col">#</th>
-      <th scope="col">F-name</th>
-      <th scope="col">L-name</th>
-      <th scope="col">Phone</th>
-      <th scope="col">Address</th>
-      <th scope="col">ID number</th>
-      <th scope="col">Birthday</th>
+<div class="card shadow-custom rounded-custom overflow-hidden">
+  <div class="table-responsive">
+    <table id="patients-table" class="table table-hover mb-0" role="table" aria-label="جدول المرضى">
+      <thead>
+        <tr>
+          <th scope="col" style="width: 60px;">#</th>
+          <th scope="col">Patient Name</th>
+          <th scope="col">Phone</th>
+          <th scope="col">Address</th>
+          <th scope="col">ID Number</th>
+          <th scope="col">Birthday</th>
+          <th scope="col" class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of records; let i = index" class="align-middle">
+          <td class="fw-semibold text-secondary" data-label="#">{{ (paginate.page - 1) * paginate.pageSize + i + 1 }}
+          </td>
+          <td data-label="Patient Name">
+            <div class="d-flex align-items-center">
+              <div class="user-avatar me-2 d-none d-md-block">
+                <i class="fa-solid fa-user-circle fa-2x text-primary"></i>
+              </div>
+              <div class="user-avatar me-2 d-md-none">
+                <i class="fa-solid fa-user-circle text-primary"></i>
+              </div>
+              <div>
+                <span class="fw-semibold">{{ record.f_name }} {{ record.l_name }}</span>
+              </div>
+            </div>
+          </td>
+          <td data-label="Phone">
+            <span class="text-secondary">
+              <i class="fa-solid fa-phone me-1 text-primary d-none d-md-inline"></i>{{ record.phone }}
+            </span>
+          </td>
+          <td data-label="Address">
+            <span class="text-secondary">
+              <i class="fa-solid fa-location-dot me-1 text-primary d-none d-md-inline"></i>{{ record.address || 'N/A' }}
+            </span>
+          </td>
+          <td class="text-secondary" data-label="ID Number">{{ record.id_number }}</td>
+          <td data-label="Birthday">
+            <span class="badge bg-info-subtle text-info px-2 px-md-3 py-1 py-md-2 rounded-pill">
+              {{ record.birthday }}
+            </span>
+          </td>
+          <td class="text-center" data-label="Actions">
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+              <button class="btn btn-sm btn-outline-primary" routerLink="/patient/{{record.id}}" title="View Details"
+                aria-label="عرض تفاصيل المريض">
+                <i class="fa-solid fa-eye me-1" aria-hidden="true"></i><span class="d-none d-md-inline">Details</span>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" (click)="open(delete_patient, record)"
+                title="Delete Patient" aria-label="حذف المريض">
+                <i class="fa-solid fa-trash me-1" aria-hidden="true"></i><span class="d-none d-md-inline">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
-      <th scope="col">Actions</th>
-    </tr>
-  </thead>
-  <tbody class="text-center">
-    <tr *ngFor="let record of records">
-      <th>
-        {{ record.id }}
-      </th>
-      <th>
-        {{ record.f_name }}
-      </th>
-      <th>
-        {{ record.l_name }}
-      </th>
-      <th>
-        {{ record.phone }}
-      </th>
-      <th>
-        {{ record.address }}
-      </th>
-      <th>
-        {{ record.id_number }}
-      </th>
-      <th>
-        {{ record.birthday }}
-      </th>
-
-      <td scope="row" class=" d-flex justify-content-center">
-        <div class="w-75 d-flex justify-content-around">
-          <button class="btn btn-outline-primary" routerLink="/patient/{{record.id}}">Details</button>
-          <button class="btn btn-outline-danger" (click)="open(delete_patient ,record)">Delete</button>
-
-        </div>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-<div class="d-flex justify-content-between p-2">
+<div
+  class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 mt-md-4 p-2 p-md-3 bg-white rounded-custom shadow-sm gap-2">
   <ngb-pagination [collectionSize]="pages" (click)="changePage()" [(page)]="paginate.page"
-    (pageSize)="paginate.pageSize">
+    (pageSize)="paginate.pageSize" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" class="mb-0" [size]="'sm'">
   </ngb-pagination>
-  <select class="form-select" (change)="changePage()" style="width: auto" [(ngModel)]="paginate.pageSize">
-    <option selected [ngValue]="5">5 items per page</option>
-    <option [ngValue]="10">10 items per page</option>
-  </select>
+  <div class="d-flex align-items-center gap-2 w-100 w-md-auto justify-content-center">
+    <label class="mb-0 text-secondary fw-medium d-none d-md-block">Items per page:</label>
+    <label class="mb-0 text-secondary fw-medium d-md-none">Per page:</label>
+    <select class="form-select form-select-sm" (change)="changePage()" style="width: auto; min-width: 80px;"
+      [(ngModel)]="paginate.pageSize">
+      <option selected [ngValue]="5">5</option>
+      <option [ngValue]="10">10</option>
+      <option [ngValue]="20">20</option>
+    </select>
+  </div>
 </div>
 <ng-template #delete_patient let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title">Delete patient</h4>
-    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+    <h4 class="modal-title" id="modal-basic-title">
+      <i class="fa-solid fa-trash text-danger me-2"></i>Delete Patient
+    </h4>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="d('Cross click')"></button>
   </div>
   <div class="modal-body">
-    <p *ngIf="selectedClinic" class="text-xl">Do you want to Delete <b class="text-primary">{{selectedClinic.f_name}}
-        {{selectedClinic.l_name}}</b>
-      ?
-    </p>
-
+    <div class="text-center mb-4">
+      <div class="mb-3"
+        style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #EF4444 0%, #F87171 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+        <i class="fa-solid fa-exclamation-triangle fa-2x text-white"></i>
+      </div>
+      <p *ngIf="selectedClinic" class="mb-2" style="font-size: 1.1rem;">
+        Are you sure you want to delete this patient?
+      </p>
+      <div class="bg-light rounded-custom p-3 mt-3">
+        <p class="mb-0"><strong>Patient Name:</strong> <span class="text-primary">{{selectedClinic.f_name}}
+            {{selectedClinic.l_name}}</span></p>
+      </div>
+      <div class="alert alert-warning mt-3 rounded-custom">
+        <i class="fa-solid fa-exclamation-circle me-2"></i>
+        This action cannot be undone!
+      </div>
+    </div>
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-danger" (click)="deleteClinic()" (click)="c('Save click')">Delete</button>
-    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Cancel</button>
+    <button type="button" class="btn btn-danger" (click)="deleteClinic()" (click)="c('Save click')">
+      <i class="fa-solid fa-trash me-2"></i>Delete Patient
+    </button>
   </div>
-</ng-template><ng-template #add let-c="close" let-d="dismiss">
+</ng-template>
+<ng-template #add let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title">Add new patient</h4>
-    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+    <h4 class="modal-title" id="modal-basic-title">
+      <i class="fa-solid fa-user-plus me-2"></i>Add New Patient
+    </h4>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="d('Cross click')"></button>
   </div>
   <form [formGroup]="myForm">
-
     <div class="modal-body">
-      <div class="row mb-2">
+      <div class="row mb-3">
         <div class="col-md-6">
-          <label for="f_name" class="form-label">First Name :</label>
-          <input formControlName="f_name" type="text" class="form-control" id="f_name" placeholder="Enter F_name"
+          <label for="f_name" class="form-label">
+            <i class="fa-solid fa-user me-2 text-primary"></i>First Name
+          </label>
+          <input formControlName="f_name" type="text" class="form-control" id="f_name" placeholder="Enter first name"
             required>
         </div>
         <div class="col-md-6">
-          <label for="l_name" class="form-label">Last Name :</label>
-          <input formControlName="l_name" type="text" class="form-control" id="l_name" placeholder="Enter L_name"
+          <label for="l_name" class="form-label">
+            <i class="fa-solid fa-user me-2 text-primary"></i>Last Name
+          </label>
+          <input formControlName="l_name" type="text" class="form-control" id="l_name" placeholder="Enter last name"
             required>
         </div>
       </div>
-      <div class="mb-3">
-        <label for="id_number" class="form-label">ID Number :</label>
-        <input formControlName="id_number" type="number" class="form-control" id="id_number" required
-          placeholder="Enter you ID number">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="id_number" class="form-label">
+            <i class="fa-solid fa-id-card me-2 text-primary"></i>ID Number
+          </label>
+          <input formControlName="id_number" type="number" class="form-control" id="id_number"
+            placeholder="Enter ID number" required>
+        </div>
+        <div class="col-md-6">
+          <label for="phone" class="form-label">
+            <i class="fa-solid fa-phone me-2 text-primary"></i>Phone Number
+          </label>
+          <input formControlName="phone" type="tel" class="form-control" id="phone" placeholder="Enter phone number"
+            required>
+        </div>
       </div>
-      <div class="mb-3">
-        <label for="phone" class="form-label">Phone Number :</label>
-        <input formControlName="phone" type="number" class="form-control" id="phone" placeholder="56823548" required>
-      </div>
-      <div class="mb-3">
-        <label for="birthday" class="form-label">birthday :</label>
-        <input formControlName="birthday" type="date" class="form-control" id="birthday" placeholder="Enter birthday"
-          required required>
-      </div>
-      <div class="mb-3">
-        <label for="address" class="form-label">Address :</label>
-        <input formControlName="address" type="text" class="form-control" id="address" placeholder="Address" required>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="birthday" class="form-label">
+            <i class="fa-solid fa-calendar me-2 text-primary"></i>Birthday
+          </label>
+          <input formControlName="birthday" type="date" class="form-control" id="birthday" required>
+        </div>
+        <div class="col-md-6">
+          <label for="address" class="form-label">
+            <i class="fa-solid fa-location-dot me-2 text-primary"></i>Address
+          </label>
+          <input formControlName="address" type="text" class="form-control" id="address" placeholder="Enter address"
+            required>
+        </div>
       </div>
     </div>
     <div class="modal-footer">
-      <button type="button" (click)="addPatient(myForm)" class="btn btn-outline-primary"
-        (click)="c('Save click')">Save</button>
-      <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Cancel</button>
+      <button type="button" (click)="addPatient(myForm)" class="btn btn-primary" (click)="c('Save click')">
+        <i class="fa-solid fa-save me-2"></i>Save Patient
+      </button>
     </div>
   </form>
 </ng-template>

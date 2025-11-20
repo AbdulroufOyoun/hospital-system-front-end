@@ -7,6 +7,9 @@ import { Clinic } from 'src/app/Models/Clinics/clinic';
 import { ClinicDate } from 'src/app/Models/Dates/Date/clinic-date';
 import { pagination } from 'src/app/Models/paginate/pagination';
 import { DataService } from 'src/app/services/API/data.service';
+import { ExportService } from 'src/app/services/export/export.service';
+import { Patient } from 'src/app/Models/patients/patient';
+import { User } from 'src/app/Models/Users/users';
 
 @Component({
   selector: 'app-coming-dates',
@@ -23,15 +26,16 @@ export class ComingDatesComponent {
   alerts!: Alert[];
   clinic!: string;
   myForm!: FormGroup;
-  doctors: any = [];
+  doctors: User[] = [];
   clinicId: number;
-  patients: any = [];
+  patients: Patient[] = [];
   constructor(
     config: NgbModalConfig,
     private modalService: NgbModal,
     private dataService: DataService,
     private fb: FormBuilder,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private exportService: ExportService
   ) {
     config.backdrop = 'static';
     config.keyboard = false;
@@ -53,7 +57,6 @@ export class ComingDatesComponent {
 
   changePage() {
     setTimeout(() => {
-      console.log(this.paginate);
       this.paginationDetails.emit(this.paginate);
       this.pages = (this.collectionSize * 10) / this.paginate.pageSize;
     }, 1);
@@ -120,5 +123,29 @@ export class ComingDatesComponent {
 
   close(alert: Alert) {
     this.alerts.splice(this.alerts.indexOf(alert), 1);
+  }
+
+  /**
+   * تصدير البيانات إلى CSV
+   */
+  exportToCSV(): void {
+    const headers = [
+      'id',
+      'patient.f_name',
+      'patient.l_name',
+      'doctor.name',
+      'start_time',
+      'end_time',
+      'day',
+      'salary',
+    ];
+    this.exportService.exportToCSV(this.records, 'appointments', headers);
+  }
+
+  /**
+   * طباعة الجدول
+   */
+  printTable(): void {
+    this.exportService.printTable('appointments-table');
   }
 }

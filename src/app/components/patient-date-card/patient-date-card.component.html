@@ -1,13 +1,42 @@
-<div class="bg-primary-subtle rounded-3 p-3 ">
-  <div>
-    <h3>{{date.clinic}}</h3>
-    <p class="fw-bolder text-center">{{date.start_time}} <b class="text-primary">--></b> {{date.end_time}} <b
-        class="text-primary">/</b> {{date.day}}
-    </p>
-  </div>
-  <div class="d-flex justify-content-between">
-    <p class="text-secondary">{{date.doctor}}</p>
-    <p *ngIf="date.salary" class="text-end text-primary">{{date.salary}}</p>
-    <p *ngIf="!date.salary" class="text-end text-danger">Didn't pay yet</p>
+<div class="card shadow-md rounded-custom mb-3 border-0"
+  style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); transition: all 0.3s ease;">
+  <div class="card-body p-4">
+    <div class="d-flex align-items-start mb-3">
+      <div class="me-3"
+        style="width: 50px; height: 50px; background: linear-gradient(135deg, #10B981 0%, #34D399 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+        <i class="fa-solid fa-calendar-check fa-lg text-white"></i>
+      </div>
+      <div class="flex-grow-1">
+        <h5 class="card-title mb-2 fw-bold text-primary">
+          <i class="fa-solid fa-hospital me-2"></i>{{date.clinic}}
+        </h5>
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="badge bg-primary px-3 py-2 rounded-pill">
+            <i class="fa-solid fa-clock me-1"></i>{{date.start_time}} - {{date.end_time}}
+          </span>
+          <span class="badge bg-success px-3 py-2 rounded-pill">
+            <i class="fa-solid fa-calendar me-1"></i>{{date.day}}
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top"
+      style="border-color: rgba(0,0,0,0.1) !important;">
+      <div>
+        <small class="text-muted d-block mb-1">Doctor:</small>
+        <span class="fw-semibold text-secondary">
+          <i class="fa-solid fa-user-doctor me-1 text-primary"></i>{{date.doctor}}
+        </span>
+      </div>
+      <div class="text-end">
+        <small class="text-muted d-block mb-1">Payment:</small>
+        <span *ngIf="date.salary" class="badge bg-success px-3 py-2 rounded-pill">
+          <i class="fa-solid fa-check me-1"></i>{{date.salary}}
+        </span>
+        <span *ngIf="!date.salary" class="badge bg-danger px-3 py-2 rounded-pill">
+          <i class="fa-solid fa-times me-1"></i>Not Paid
+        </span>
+      </div>
+    </div>
   </div>
 </div>

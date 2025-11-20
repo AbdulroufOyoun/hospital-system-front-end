@@ -5,6 +5,7 @@ import { Alert } from 'src/app/Models/alert';
 import { pagination } from 'src/app/Models/paginate/pagination';
 import { Patient } from 'src/app/Models/patients/patient';
 import { DataService } from 'src/app/services/API/data.service';
+import { ExportService } from 'src/app/services/export/export.service';
 
 @Component({
   selector: 'app-patients-table',
@@ -28,7 +29,8 @@ export class PatientsTableComponent {
     config: NgbModalConfig,
     private modalService: NgbModal,
     private dataService: DataService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private exportService: ExportService
   ) {
     config.backdrop = 'static';
     config.keyboard = false;
@@ -112,5 +114,28 @@ export class PatientsTableComponent {
 
   close(alert: Alert) {
     this.alerts.splice(this.alerts.indexOf(alert), 1);
+  }
+
+  /**
+   * تصدير البيانات إلى CSV
+   */
+  exportToCSV(): void {
+    const headers = [
+      'id',
+      'f_name',
+      'l_name',
+      'phone',
+      'id_number',
+      'birthday',
+      'address',
+    ];
+    this.exportService.exportToCSV(this.records, 'patients', headers);
+  }
+
+  /**
+   * طباعة الجدول
+   */
+  printTable(): void {
+    this.exportService.printTable('patients-table');
   }
 }

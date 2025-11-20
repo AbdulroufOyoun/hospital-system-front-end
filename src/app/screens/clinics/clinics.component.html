@@ -1,17 +1,43 @@
 <app-side-bar class="side-bar">
-  <nav class="container pb-4 h3">
-    <label for="typeahead-template" class="col-xs-3 col-sm-auto col-form-label ">Search for a Clinic:</label>
-    <div class="col">
-      <input id="typeahead-template" type="text" class="form-control col" [(ngModel)]="searchParam"
-        [ngbTypeahead]="search" [inputFormatter]="formatter" [resultFormatter]="formatter" [selectOnExact]="true"
-        (input)="searchClinic()" (selectItem)="findClinic($event)" />
+  <div class="container-fluid">
+    <div class="mb-4 mx-3">
+      <h2 class="fw-bold text-primary mb-2 ">
+        <i class="fa-solid fa-house-chimney-medical me-2"></i>Clinics Management
+      </h2>
+      <p class="text-secondary">Search and manage all clinics in the system</p>
     </div>
-  </nav>
-  <div class="container ">
-    <div class=" p-3  border-3  rounded-4 ">
-      <app-clinics-table *ngIf="allClinics" (paginationDetails)="clinicsPagination($event)"
-        [collectionSize]="allClinics.total" [records]="allClinics.data"></app-clinics-table>
+
+    <div class="card shadow-custom rounded-custom border-0 mb-4">
+      <div class="card-body p-4">
+        <div class="row align-items-end">
+          <div class="col-md-10">
+            <label for="typeahead-template" class="form-label fw-semibold mb-2">
+              <i class="fa-solid fa-search me-2 text-primary"></i>Search for a Clinic
+            </label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="fa-solid fa-hospital text-primary"></i>
+              </span>
+              <input id="typeahead-template" type="text" class="form-control border-start-0" [(ngModel)]="searchParam"
+                [ngbTypeahead]="search" [inputFormatter]="formatter" [resultFormatter]="formatter"
+                [selectOnExact]="true" (input)="searchClinic()" (selectItem)="findClinic($event)"
+                placeholder="Type to search clinics..." />
+            </div>
+          </div>
+          <div class="col-md-2 mt-3 mt-md-0">
+            <button class="btn btn-primary w-100" (click)="searchClinic()">
+              <i class="fa-solid fa-search me-2"></i>Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-custom rounded-custom border-0">
+      <div class="card-body p-0">
+        <app-clinics-table *ngIf="allClinics" (paginationDetails)="clinicsPagination($event)"
+          [collectionSize]="allClinics.total" [records]="allClinics.data"></app-clinics-table>
+      </div>
     </div>
   </div>
-
 </app-side-bar>

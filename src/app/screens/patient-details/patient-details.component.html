@@ -1,61 +1,120 @@
 <app-side-bar class="side-bar">
-  <div class="d-flex flex-column flex-md-row justify-content-around">
-    <div class="col-5 pt-2   full-height">
-      <div class="mb-2 bg-primary-subtle  rounded-5 h-25 p-4 h5 container">
-        <div class="d-flex row justify-content-evenly   ">
-          <div class="col">
-            <p>First Name: {{patientDetails.f_name}}</p>
+  <div class="container-fluid">
+    <!-- Patient Information Card -->
+    <div class="card shadow-lg rounded-custom border-0 mb-4"
+      style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+      <div class="card-body p-4 text-white">
+        <div class="row align-items-center">
+          <div class="col-md-2 text-center mb-3 mb-md-0">
+            <div
+              style="width: 100px; height: 100px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+              <i class="fa-solid fa-user fa-3x"></i>
+            </div>
           </div>
-          <div class="col">
-            <p>Last Name: {{patientDetails.l_name}}</p>
+          <div class="col-md-10">
+            <h3 class="fw-bold mb-3">{{patientDetails.f_name}} {{patientDetails.l_name}}</h3>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="d-flex align-items-center mb-2">
+                  <i class="fa-solid fa-phone me-3" style="width: 20px;"></i>
+                  <span>{{patientDetails.phone}}</span>
+                </div>
+                <div class="d-flex align-items-center">
+                  <i class="fa-solid fa-id-card me-3" style="width: 20px;"></i>
+                  <span>{{patientDetails.id_number}}</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-center mb-2">
+                  <i class="fa-solid fa-calendar me-3" style="width: 20px;"></i>
+                  <span>{{patientDetails.birthday}}</span>
+                </div>
+                <div class="d-flex align-items-center">
+                  <i class="fa-solid fa-location-dot me-3" style="width: 20px;"></i>
+                  <span>{{patientDetails.address || 'N/A'}}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="d-flex row justify-content-around  ">
-          <div class="col">
-            <p>Phone: {{patientDetails.phone}}</p>
-          </div>
-          <div class="col">
-            <p>ID Number: {{patientDetails.id_number}}</p>
-          </div>
-        </div>
-        <p>Birthday: {{patientDetails.birthday}}</p>
-        <p>Address: {{patientDetails.address}}</p>
-      </div>
-      <div class="container pt-2 border h-85 rounded-5">
-        <div class="row">
-          <h2 class="text-center col-10">Reports</h2>
-          <div class="col-2">
-            <button class="btn btn-primary" (click)="open(addReport)"><i class="fa-solid fa-plus"></i></button>
-          </div>
-        </div>
-        <div class=" custom-scrollbar-css my-3 px-2 h-85 d-flex w-100 flex-wrap justify-content-around">
-          <app-reports-card *ngFor="let patientReports of patientDetails.reports" [data]="patientReports"
-            class="mb-2"></app-reports-card>
-        </div>
-      </div>
-    </div>
-    <div class="col-3 bg-body  container pt-2 border  rounded-5 ">
-      <div class="row pe-3">
-        <h2 class="text-center col-10">Illness</h2>
-        <div class="col-2">
-          <button class="btn btn-primary" (click)="open(addIll)"><i class="fa-solid fa-plus"></i></button>
-        </div>
-      </div>
-      <div class="full-height  custom-scrollbar-css my-3 px-3">
-        <app-patient-card *ngFor="let ill of patientDetails.patient_chronic_diseases" [illness]="ill"
-          class="m-1"></app-patient-card>
       </div>
     </div>
-    <div class="col-3 bg-body  container pt-2  border  rounded-5 ">
-      <div class="row pe-3">
-        <h2 class="text-center col-10">Dates</h2>
-        <div class="col-2">
-          <button class="btn btn-primary" (click)="open(addDate)"><i class="fa-solid fa-plus"></i></button>
+
+    <div class="row g-4">
+      <!-- Reports Section -->
+      <div class="col-lg-5">
+        <div class="card shadow-custom rounded-custom border-0 h-100">
+          <div class="card-header bg-white border-0 pb-0 pt-4 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold text-primary mb-0">
+              <i class="fa-solid fa-file-medical me-2"></i>Medical Reports
+            </h5>
+            <button class="btn btn-sm btn-primary" (click)="open(addReport)">
+              <i class="fa-solid fa-plus me-1"></i>Add Report
+            </button>
+          </div>
+          <div class="card-body p-3">
+            <div class="custom-scrollbar-css" style="max-height: 600px; overflow-y: auto;">
+              <div class="d-flex flex-wrap justify-content-between ">
+                <app-reports-card *ngFor="let patientReports of patientDetails.reports"
+                  [data]="patientReports"></app-reports-card>
+              </div>
+              <div *ngIf="!patientDetails.reports || patientDetails.reports.length === 0" class="text-center py-5">
+                <i class="fa-solid fa-file-medical fa-3x text-secondary mb-3" style="opacity: 0.3;"></i>
+                <p class="text-secondary">No reports available</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="full-height  custom-scrollbar-css my-3 px-3">
-        <app-patient-date-card *ngFor="let patientDate of patientDetails.dates" [date]="patientDate"
-          class="m-1"></app-patient-date-card>
+
+      <!-- Illness Section -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card shadow-custom rounded-custom border-0 h-100">
+          <div class="card-header bg-white border-0 pb-0 pt-4 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold text-primary mb-0">
+              <i class="fa-solid fa-heart-pulse me-2"></i>Chronic Diseases
+            </h5>
+            <button class="btn btn-sm btn-primary" (click)="open(addIll)">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+          <div class="card-body p-4">
+            <div class="custom-scrollbar-css" style="max-height: 600px; overflow-y: auto;">
+              <app-patient-card *ngFor="let ill of patientDetails.patient_chronic_diseases" [illness]="ill"
+                class="mb-3"></app-patient-card>
+              <div
+                *ngIf="!patientDetails.patient_chronic_diseases || patientDetails.patient_chronic_diseases.length === 0"
+                class="text-center py-5">
+                <i class="fa-solid fa-heart-pulse fa-3x text-secondary mb-3" style="opacity: 0.3;"></i>
+                <p class="text-secondary small">No chronic diseases recorded</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dates Section -->
+      <div class="col-lg-4">
+        <div class="card shadow-custom rounded-custom border-0 h-100">
+          <div class="card-header bg-white border-0 pb-0 pt-4 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold text-primary mb-0">
+              <i class="fa-solid fa-calendar-days me-2"></i>Appointments
+            </h5>
+            <button class="btn btn-sm btn-primary" (click)="open(addDate)">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+          <div class="card-body p-4">
+            <div class="custom-scrollbar-css" style="max-height: 600px; overflow-y: auto;">
+              <app-patient-date-card *ngFor="let patientDate of patientDetails.dates" [date]="patientDate"
+                class="mb-3"></app-patient-date-card>
+              <div *ngIf="!patientDetails.dates || patientDetails.dates.length === 0" class="text-center py-5">
+                <i class="fa-solid fa-calendar-days fa-3x text-secondary mb-3" style="opacity: 0.3;"></i>
+                <p class="text-secondary small">No appointments scheduled</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -63,96 +122,142 @@
 
 <ng-template #addIll let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title">Add Illness</h4>
-    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+    <h4 class="modal-title" id="modal-basic-title">
+      <i class="fa-solid fa-heart-pulse me-2"></i>Add Chronic Disease
+    </h4>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="d('Cross click')"></button>
   </div>
   <div class="modal-body">
     <div class="mb-3">
-      <label for="exampleFormControlInput1" class="form-label">Title</label>
-      <input type="text" class="form-control" id="exampleFormControlInput1" [(ngModel)]="illness" placeholder="Name">
+      <label for="illnessTitle" class="form-label">
+        <i class="fa-solid fa-tag me-2 text-primary"></i>Disease Name
+      </label>
+      <input type="text" class="form-control" id="illnessTitle" [(ngModel)]="illness" placeholder="Enter disease name"
+        required>
     </div>
     <div class="mb-3">
-      <label for="exampleFormControlTextarea1" class="form-label">Description</label>
-      <textarea class="form-control" id="exampleFormControlTextarea1" [(ngModel)]="Description" rows="3"></textarea>
+      <label for="illnessDescription" class="form-label">
+        <i class="fa-solid fa-file-lines me-2 text-primary"></i>Description
+      </label>
+      <textarea class="form-control" id="illnessDescription" [(ngModel)]="Description" rows="4"
+        placeholder="Enter description"></textarea>
     </div>
-    <div class="input-group mb-3">
-      <input type="file" class="form-control" (change)="uploadImage($event)" id="inputGroupFile02">
-      <label class="input-group-text" for="inputGroupFile02">Upload</label>
+    <div class="mb-3">
+      <label for="inputGroupFile02" class="form-label">
+        <i class="fa-solid fa-file-upload me-2 text-primary"></i>Upload Document
+      </label>
+      <div class="input-group">
+        <input type="file" class="form-control" (change)="uploadImage($event)" id="inputGroupFile02"
+          accept="image/*,.pdf">
+        <label class="input-group-text" for="inputGroupFile02">
+          <i class="fa-solid fa-upload me-1"></i>Upload
+        </label>
+      </div>
     </div>
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-outline-primary" (click)="addIllness()" (click)="c('Save click')">Add</button>
-    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="addIllness()" (click)="c('Save click')">
+      <i class="fa-solid fa-save me-2"></i>Add Disease
+    </button>
   </div>
 </ng-template>
 <ng-template #addReport let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title">Add Report</h4>
-    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+    <h4 class="modal-title" id="modal-basic-title">
+      <i class="fa-solid fa-file-medical me-2"></i>Add Medical Report
+    </h4>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="d('Cross click')"></button>
   </div>
   <div class="modal-body">
     <div class="mb-3">
-      <label for="exampleFormControlInput1" class="form-label">Title</label>
-      <input type="text" class="form-control" id="exampleFormControlInput1" [(ngModel)]="illness" placeholder="Title">
+      <label for="reportTitle" class="form-label">
+        <i class="fa-solid fa-heading me-2 text-primary"></i>Report Title
+      </label>
+      <input type="text" class="form-control" id="reportTitle" [(ngModel)]="illness" placeholder="Enter report title"
+        required>
     </div>
     <div class="mb-3">
-      <label for="exampleFormControlTextarea1" class="form-label">Description</label>
-      <textarea class="form-control" id="exampleFormControlTextarea1" [(ngModel)]="Description" rows="3"></textarea>
+      <label for="reportDescription" class="form-label">
+        <i class="fa-solid fa-file-lines me-2 text-primary"></i>Description
+      </label>
+      <textarea class="form-control" id="reportDescription" [(ngModel)]="Description" rows="4"
+        placeholder="Enter report description"></textarea>
     </div>
-
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-outline-primary" (click)="addPatientReport()"
-      (click)="c('Save click')">Add</button>
-    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="addPatientReport()" (click)="c('Save click')">
+      <i class="fa-solid fa-save me-2"></i>Add Report
+    </button>
   </div>
 </ng-template>
 
 <ng-template #addDate let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title">Hi there!</h4>
-    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+    <h4 class="modal-title" id="modal-basic-title">
+      <i class="fa-solid fa-calendar-plus me-2"></i>Schedule Appointment
+    </h4>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="d('Cross click')"></button>
   </div>
   <form [formGroup]="myForm">
-
     <div class="modal-body">
       <div class="mb-3">
-        <select (click)="showAllDoctors()" class="form-select" formControlName="doctor_id">
+        <label for="doctorSelect" class="form-label">
+          <i class="fa-solid fa-user-doctor me-2 text-primary"></i>Select Doctor
+        </label>
+        <select (click)="showAllDoctors()" class="form-select" formControlName="doctor_id" id="doctorSelect" required>
           <option [value]="null">Select Doctor</option>
           <option *ngFor="let doctor of doctors" [ngValue]="doctor.id">{{doctor.name}}</option>
         </select>
       </div>
-      <div class="input-group ">
-        <span class="input-group-text">Day</span>
-        <input type="date" aria-label="day" class="form-control" formControlName="day" required>
-      </div>
-      <div class="d-flex justify-content-between my-3">
-        <div class="d-flex align-items-center justify-content-around">
-          <label for="start_time" class="form-label me-2">Start: </label>
-          <ngb-timepicker id="start_time" name="start_time" formControlName="start_time" required />
-
-        </div>
-        <div class="d-flex align-items-center justify-content-around">
-          <label for="end_time" class="form-label me-2">End: </label>
-          <ngb-timepicker id="end_time" name="end_time" formControlName="end_time" required />
-        </div>
-      </div>
       <div class="mb-3">
-        <select (click)="showAllClinics()" class="form-select" formControlName="clinic_id">
+        <label for="clinicSelect" class="form-label">
+          <i class="fa-solid fa-hospital me-2 text-primary"></i>Select Clinic
+        </label>
+        <select (click)="showAllClinics()" class="form-select" formControlName="clinic_id" id="clinicSelect" required>
           <option [value]="null">Select Clinic</option>
           <option *ngFor="let clinic of clinics" [ngValue]="clinic.id">{{clinic.name}}</option>
         </select>
       </div>
-      <div class="input-group ">
-        <span class="input-group-text">Salary</span>
-        <input type="number" aria-label="day" class="form-control" formControlName="salary" required>
+      <div class="mb-3">
+        <label for="appointmentDate" class="form-label">
+          <i class="fa-solid fa-calendar me-2 text-primary"></i>Appointment Date
+        </label>
+        <input type="date" class="form-control" id="appointmentDate" formControlName="day" required>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="start_time" class="form-label">
+            <i class="fa-solid fa-clock me-2 text-primary"></i>Start Time
+          </label>
+          <ngb-timepicker id="start_time" name="start_time" formControlName="start_time" required
+            class="w-100"></ngb-timepicker>
+        </div>
+        <div class="col-md-6">
+          <label for="end_time" class="form-label">
+            <i class="fa-solid fa-clock me-2 text-primary"></i>End Time
+          </label>
+          <ngb-timepicker id="end_time" name="end_time" formControlName="end_time" required
+            class="w-100"></ngb-timepicker>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="salary" class="form-label">
+          <i class="fa-solid fa-dollar-sign me-2 text-primary"></i>Payment Amount
+        </label>
+        <div class="input-group">
+          <span class="input-group-text">$</span>
+          <input type="number" class="form-control" id="salary" formControlName="salary" placeholder="Enter amount"
+            required>
+        </div>
       </div>
     </div>
-
     <div class="modal-footer">
-      <button type="button" (click)="addPatientDate(myForm)" class="btn btn-outline-primary"
-        (click)="c('Save click')">Add</button>
-      <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Close</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="d('Cross click')">Cancel</button>
+      <button type="button" (click)="addPatientDate(myForm)" class="btn btn-primary" (click)="c('Save click')">
+        <i class="fa-solid fa-save me-2"></i>Schedule Appointment
+      </button>
     </div>
   </form>
 </ng-template>

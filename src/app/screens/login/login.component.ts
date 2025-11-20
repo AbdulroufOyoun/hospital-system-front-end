@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Login } from 'src/app/Models/Register/Login/Login.model';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
-
 import { Router } from '@angular/router';
 import { DataService } from 'src/app/services/API/data.service';
 import { LoginResponse } from 'src/app/Models/Register/Login/LoginResponse.model';
 import { LoadingService } from 'src/app/services/loading/loading.service';
 import { Alert } from 'src/app/Models/alert';
 import { FullLoginResponse } from 'src/app/Models/Register/FullLogin/full-login-response';
+import { HttpErrorResponse } from 'src/app/Models/Errors/ErrorResponse/error-response';
 
 @Component({
   selector: 'app-login',
@@ -47,28 +47,26 @@ export class LoginComponent implements OnInit {
       email: form.value.email,
       password: form.value.password,
     };
-    this.dataService.login(this.loginForm).subscribe(
-      (res: FullLoginResponse) => {
-        console.log(res.data);
+    this.dataService.login(this.loginForm).subscribe({
+      next: (res: FullLoginResponse) => {
         localStorage.setItem('user', btoa(JSON.stringify(res.data)));
-        this.dataService.user$ = JSON.parse(
-          atob(localStorage.getItem('user') as any)
-        );
-        this.dataService.userToken$ = JSON.parse(
-          atob(localStorage.getItem('user') as any)
-        ).token;
-        this.router.navigate(['/users']);
+        this.dataService.user$.next(res.data);
+        this.dataService.userToken$ = res.data.token;
+        this.dataService.updateLoginStatus();
         this.loadingService.hide();
+        this.router.navigate(['/dashboard']);
       },
-      (error: any) => {
+      error: (error: HttpErrorResponse) => {
         this.loadingService.hide();
         this.alerts = [
           {
             type: 'danger',
-            message: error.error.message,
+            message:
+              error.error?.message ||
+              'Login failed. Please check your credentials.',
           },
         ];
-      }
-    );
+      },
+    });
   }
 }

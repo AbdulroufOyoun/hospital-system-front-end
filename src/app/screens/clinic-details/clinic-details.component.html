@@ -1,14 +1,42 @@
 <app-side-bar class="side-bar">
-  <div class="d-flex flex-column flex-md-row justify-content-around mt-3">
-    <div class=" col-6" [ngClass]="{'overflow-scroll w-100':isMobile}">
-      <app-doctors-table (doctorPaginationDetails)="doctorsPagination($event)" [collectionSize]="allDoctors.total"
-        [records]="allDoctors.data"></app-doctors-table>
+  <div class="container-fluid">
+    <div class="mb-4">
+      <h2 class="fw-bold text-primary mb-2">
+        <i class="fa-solid fa-house-chimney-medical me-2"></i>Clinic Details
+      </h2>
+      <p class="text-secondary">Manage doctors and appointments for this clinic</p>
     </div>
 
+    <div class="row g-3 g-md-4">
+      <!-- Doctors Section -->
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-custom rounded-custom border-0 h-100">
+          <div class="card-header bg-white border-0 pb-0 pt-4">
+            <h5 class="fw-bold text-primary mb-0">
+              <i class="fa-solid fa-user-doctor me-2"></i>Clinic Doctors
+            </h5>
+          </div>
+          <div class="card-body p-0">
+            <app-doctors-table (doctorPaginationDetails)="doctorsPagination($event)" [collectionSize]="allDoctors.total"
+              [records]="allDoctors.data"></app-doctors-table>
+          </div>
+        </div>
+      </div>
 
-    <div class="col-6" [ngClass]="{'overflow-scroll w-100':isMobile}">
-      <app-coming-dates (paginationDetails)="datesPagination($event)" [collectionSize]="allDates.total"
-        [records]="allDates.data"></app-coming-dates>
+      <!-- Coming Dates Section -->
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-custom rounded-custom border-0 h-100">
+          <div class="card-header bg-white border-0 pb-0 pt-4">
+            <h5 class="fw-bold text-primary mb-0">
+              <i class="fa-solid fa-calendar-days me-2"></i>Upcoming Appointments
+            </h5>
+          </div>
+          <div class="card-body p-0">
+            <app-coming-dates (paginationDetails)="datesPagination($event)" [collectionSize]="allDates.total"
+              [records]="allDates.data"></app-coming-dates>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </app-side-bar>

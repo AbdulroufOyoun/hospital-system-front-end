@@ -1,12 +1,29 @@
-<div class="bg-primary-subtle rounded-3 p-3">
-  <div>
-    <h3>{{illness.illness}}</h3>
-    <p class="text-dark-emphasis">{{illness.description}}</p>
-  </div>
-  <div class="d-flex justify-content-between">
-    <a *ngIf="illness.file" href="{{illness.file}}" target="_blank" download="{{illness.file}}">
-      <button class="btn btn-primary">Show File</button>
-    </a>
-    <p class="text-end text-secondary">{{illness.create_at}}</p>
+<div class="card shadow-md rounded-custom mb-3 border-0"
+  style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); transition: all 0.3s ease;">
+  <div class="card-body p-4">
+    <div class="d-flex align-items-start mb-3">
+      <div class="me-3"
+        style="width: 50px; height: 50px; background: linear-gradient(135deg, #EF4444 0%, #F87171 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+        <i class="fa-solid fa-heart-pulse fa-lg text-white"></i>
+      </div>
+      <div class="flex-grow-1">
+        <h5 class="card-title mb-2 fw-bold text-primary">{{illness.illness}}</h5>
+        <p class="card-text text-secondary mb-0" style="line-height: 1.6;">
+          {{illness.description || 'No description provided'}}</p>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top"
+      style="border-color: rgba(0,0,0,0.1) !important;">
+      <div>
+        <a *ngIf="illness.file" href="{{illness.file}}" target="_blank" download="{{illness.file}}">
+          <button class="btn btn-sm btn-primary">
+            <i class="fa-solid fa-file me-1"></i>View File
+          </button>
+        </a>
+      </div>
+      <small class="text-muted">
+        <i class="fa-solid fa-calendar me-1"></i>{{illness.create_at | date:'short'}}
+      </small>
+    </div>
   </div>
 </div>
